@@ -13,7 +13,7 @@
       padding: 2rem;
     }
     .container {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
     }
     .card {
@@ -90,9 +90,17 @@
     button.secondary:hover {
       background: #4b5563;
     }
+    button.edit-btn {
+      background: #0f766e;
+      padding: 0.32rem 0.65rem;
+      font-size: 0.82rem;
+    }
+    button.edit-btn:hover {
+      background: #115e59;
+    }
     button.danger {
       background: #dc2626;
-      padding: 0.3rem 0.6rem;
+      padding: 0.32rem 0.65rem;
       font-size: 0.82rem;
     }
     button.danger:hover {
@@ -167,16 +175,17 @@
       <div id="status" class="status">Conectando al flujo de alertas en tiempo real...</div>
 
       <div class="lock-bar">
-        <input id="pass-input" type="password" placeholder="Clave para modificar datos" />
-        <button id="unlock-btn" type="button">Desbloquear edición</button>
+        <input id="pass-input" type="password" placeholder="Ingresa la clave para modificar" />
+        <button id="unlock-btn" type="button">Ingresar clave</button>
         <button id="lock-btn" type="button" class="secondary" style="display:none;">Bloquear</button>
         <span id="auth-msg" class="msg"></span>
       </div>
 
       <div id="edit-panel" class="edit-form">
         <input id="user-name-input" type="text" placeholder="Nombre de usuario" />
-        <input id="user-alert-input" type="text" placeholder="Tipo de alerta / nota" />
-        <button id="save-user-btn" type="button">Guardar / Modificar usuario</button>
+        <input id="user-alert-input" type="text" placeholder="Tipo de alerta / estado" />
+        <input id="user-gesture-input" type="text" placeholder="Gesto (ej. 1_TAP, LONG_PRESS_1S)" />
+        <button id="save-user-btn" type="button">Guardar cambios</button>
       </div>
 
       <table>
@@ -186,14 +195,10 @@
             <th>Tipo de Alerta</th>
             <th>Gesto</th>
             <th>Última actualización</th>
-            <th id="actions-col" style="display:none;">Acciones</th>
+            <th>Datos</th>
           </tr>
         </thead>
-        <tbody id="users-body">
-          <tr>
-            <td colspan="5" class="empty">Aún no hay usuarios registrados con alertas activas.</td>
-          </tr>
-        </tbody>
+        <tbody id="users-body"></tbody>
       </table>
     </div>
 
@@ -207,13 +212,18 @@
 
   <script>
     const TOPIC = "pulseid-cristian-9842";
-    const STORAGE_KEY = "pulseid_registered_users_v1";
+    const STORAGE_KEY = "pulseid_registered_users_v2";
 
-    // SHA-256 en hex de tu clave elegida.
-    // Por defecto corresponde a la clave: pulseid2026
-    // Para generar el hash de otra clave, abre la consola del navegador y ejecuta:
-    // crypto.subtle.digest("SHA-256", new TextEncoder().encode("TU_CLAVE")).then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("")))
+    // SHA-256 en hex de la clave por defecto: pulseid2026
     const ADMIN_KEY_SHA256 = "75d52b6389098d84933b9b59d99983862f268908e4547840b844e853c88225cb";
+
+    const DEFAULT_USERS = {
+      "Cristian": {
+        tipo_alerta: "Sin alerta activa",
+        gesto: "-",
+        hora: "Registro inicial"
+      }
+    };
 
     const statusEl = document.getElementById("status");
     const usersBodyEl = document.getElementById("users-body");
@@ -224,24 +234,35 @@
     const lockBadge = document.getElementById("lock-badge");
     const authMsg = document.getElementById("auth-msg");
     const editPanel = document.getElementById("edit-panel");
-    const actionsCol = document.getElementById("actions-col");
     const userNameInput = document.getElementById("user-name-input");
     const userAlertInput = document.getElementById("user-alert-input");
+    const userGestureInput = document.getElementById("user-gesture-input");
     const saveUserBtn = document.getElementById("save-user-btn");
 
     let isUnlocked = false;
     let hasReceivedAny = false;
+    let pendingEditUser = null;
     const registeredUsers = new Map();
 
     function loadSavedUsers() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        for (const [usuario, info] of Object.entries(parsed)) {
-          registeredUsers.set(usuario, info);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const entries = Object.entries(parsed);
+          if (entries.length > 0) {
+            for (const [usuario, info] of entries) {
+              registeredUsers.set(usuario, info);
+            }
+            return;
+          }
         }
       } catch {}
+
+      for (const [usuario, info] of Object.entries(DEFAULT_USERS)) {
+        registeredUsers.set(usuario, info);
+      }
+      persistUsers();
     }
 
     function persistUsers() {
@@ -257,21 +278,35 @@
     function setUnlockedState(unlocked) {
       isUnlocked = unlocked;
       editPanel.classList.toggle("unlocked", unlocked);
-      actionsCol.style.display = unlocked ? "" : "none";
       lockBtn.style.display = unlocked ? "" : "none";
       unlockBtn.style.display = unlocked ? "none" : "";
       passInput.style.display = unlocked ? "none" : "";
       lockBadge.className = unlocked ? "pill-unlocked" : "pill-locked";
       lockBadge.textContent = unlocked ? "Edición desbloqueada" : "Edición bloqueada";
       authMsg.textContent = "";
+
+      if (unlocked && pendingEditUser && registeredUsers.has(pendingEditUser)) {
+        const info = registeredUsers.get(pendingEditUser);
+        userNameInput.value = pendingEditUser;
+        userAlertInput.value = info.tipo_alerta;
+        userGestureInput.value = info.gesto;
+        pendingEditUser = null;
+      }
+
       renderUsersTable();
+    }
+
+    function requestPasswordForEdit(usuario) {
+      pendingEditUser = usuario;
+      authMsg.textContent = `Ingresa la clave para modificar los datos de ${usuario}.`;
+      passInput.focus();
     }
 
     function renderUsersTable() {
       if (registeredUsers.size === 0) {
         usersBodyEl.innerHTML = `
           <tr>
-            <td colspan="${isUnlocked ? 5 : 4}" class="empty">Aún no hay usuarios registrados con alertas activas.</td>
+            <td colspan="5" class="empty">No hay usuarios registrados.</td>
           </tr>`;
         return;
       }
@@ -284,10 +319,30 @@
           <td><span class="badge-alert">${escapeHtml(info.tipo_alerta)}</span></td>
           <td>${escapeHtml(info.gesto)}</td>
           <td>${escapeHtml(info.hora)}</td>
-          ${isUnlocked ? `<td><button type="button" class="danger" data-delete-user="${escapeHtml(usuario)}">Eliminar</button></td>` : ""}
+          <td>
+            <button type="button" class="edit-btn" data-edit-user="${escapeHtml(usuario)}">Modificar</button>
+            ${isUnlocked ? `<button type="button" class="danger" data-delete-user="${escapeHtml(usuario)}">Eliminar</button>` : ""}
+          </td>
         `;
         usersBodyEl.appendChild(tr);
       }
+
+      usersBodyEl.querySelectorAll("[data-edit-user]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-edit-user");
+          if (!isUnlocked) {
+            requestPasswordForEdit(target);
+            return;
+          }
+          const info = registeredUsers.get(target);
+          if (info) {
+            userNameInput.value = target;
+            userAlertInput.value = info.tipo_alerta;
+            userGestureInput.value = info.gesto;
+            userAlertInput.focus();
+          }
+        });
+      });
 
       if (isUnlocked) {
         usersBodyEl.querySelectorAll("[data-delete-user]").forEach((btn) => {
@@ -319,10 +374,10 @@
         .replaceAll('"', "&quot;");
     }
 
-    unlockBtn.addEventListener("click", async () => {
+    async function tryUnlock() {
       const entered = passInput.value;
       if (!entered) {
-        authMsg.textContent = "Ingresa la clave.";
+        authMsg.textContent = "Ingresa la clave para continuar.";
         return;
       }
       const hash = await sha256Hex(entered);
@@ -332,6 +387,11 @@
       } else {
         authMsg.textContent = "Clave incorrecta.";
       }
+    }
+
+    unlockBtn.addEventListener("click", tryUnlock);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tryUnlock();
     });
 
     lockBtn.addEventListener("click", () => {
@@ -339,21 +399,26 @@
     });
 
     saveUserBtn.addEventListener("click", () => {
-      if (!isUnlocked) return;
+      if (!isUnlocked) {
+        authMsg.textContent = "Debes ingresar la clave primero.";
+        return;
+      }
       const name = userNameInput.value.trim();
-      const alertType = userAlertInput.value.trim() || "Registro manual";
+      const alertType = userAlertInput.value.trim() || "Sin alerta activa";
+      const gesture = userGestureInput.value.trim() || "-";
       if (!name) return;
 
-      const prev = registeredUsers.get(name);
       registeredUsers.set(name, {
         tipo_alerta: alertType,
-        gesto: prev ? prev.gesto : "MANUAL",
+        gesto: gesture,
         hora: new Date().toLocaleTimeString("es-CL")
       });
       persistUsers();
       renderUsersTable();
       userNameInput.value = "";
       userAlertInput.value = "";
+      userGestureInput.value = "";
+      authMsg.textContent = `Datos de ${name} actualizados.`;
     });
 
     loadSavedUsers();
@@ -374,13 +439,13 @@
         payload = JSON.parse(outer.message);
       } catch {
         payload = {
-          usuario: "Usuario desconocido",
+          usuario: "Cristian",
           tipo_alerta: outer.message,
           gesto: "-"
         };
       }
 
-      const usuario = payload.usuario || "Usuario sin nombre";
+      const usuario = payload.usuario || "Cristian";
       const tipoAlerta = payload.tipo_alerta || "Alerta PulseID";
       const gesto = payload.gesto || "-";
       const hora = new Date().toLocaleTimeString("es-CL");

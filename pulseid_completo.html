@@ -6,7 +6,6 @@
 <title>PulseID — Registro Médico y Emergencias</title>
 
 <style>
-
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
 :root {
@@ -380,7 +379,6 @@ td.v a:hover {
         width: 40%;
     }
 }
-
 </style>
 </head>
 
@@ -952,7 +950,6 @@ function nowFormatted() {
 function emptyUser(nombre = "") {
   return {
     id: newId(),
-
     nombre,
     run: "",
     fechaNacimiento: "",
@@ -961,7 +958,6 @@ function emptyUser(nombre = "") {
     nacionalidad: "",
     direccion: "",
     foto: "",
-
     sangre: "",
     sangreVerificado: "",
     alergias: "",
@@ -970,14 +966,12 @@ function emptyUser(nombre = "") {
     neurologicas: "",
     dispositivos: "",
     otras: "",
-
     medicacion: "",
     dosis: "",
     frecuencia: "",
     via: "",
     fechaMedicacion: "",
     tratamientos: "",
-
     c1Nombre: "",
     c1Relacion: "",
     c1Tel: "",
@@ -988,7 +982,6 @@ function emptyUser(nombre = "") {
     c3Relacion: "",
     c3Tel: "",
     prevision: "",
-
     presion: "",
     fc: "",
     saturacion: "",
@@ -998,14 +991,12 @@ function emptyUser(nombre = "") {
     peso: "",
     altura: "",
     fechaVitales: "",
-
     epilepsia: "",
     insulina: "",
     anticoagulantes: "",
     comunicacion: "",
     instrucciones: "",
     observaciones: "",
-
     ultimaAlerta: null,
     actualizado: ""
   };
@@ -1107,14 +1098,10 @@ async function sha256Hex(text) {
 function loadData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-
     if (raw) {
       const parsed = JSON.parse(raw);
-
       if (Array.isArray(parsed)) {
-        users = parsed.map(oldUser =>
-          Object.assign(emptyUser(), oldUser)
-        );
+        users = parsed.map(oldUser => Object.assign(emptyUser(), oldUser));
       }
     }
   } catch (error) {
@@ -1150,10 +1137,7 @@ function persistUsers() {
 
 function persistLog() {
   try {
-    localStorage.setItem(
-      LOG_KEY,
-      JSON.stringify(alertLog.slice(0, MAX_LOG))
-    );
+    localStorage.setItem(LOG_KEY, JSON.stringify(alertLog.slice(0, MAX_LOG)));
   } catch (error) {
     console.error(error);
   }
@@ -1232,11 +1216,9 @@ function fillForm(u) {
 
 function readForm() {
   const data = {};
-
   Object.entries(FORM_FIELDS).forEach(([elementId, property]) => {
     data[property] = $(elementId).value.trim();
   });
-
   return data;
 }
 
@@ -1363,7 +1345,6 @@ function renderProfile() {
   }
 
   $("p-name").textContent = u.nombre || "Sin nombre";
-
   $("p-sub").textContent =
     [u.run, u.edad !== "" ? u.edad + " años" : ""]
       .filter(Boolean).join(" · ") || "Identificación sin registrar";

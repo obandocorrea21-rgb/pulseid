@@ -1,468 +1,1532 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseID — Registro de Usuarios y Alertas</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f1115;
-      color: #f3f4f6;
-      margin: 0;
-      padding: 2rem;
-    }
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-    }
-    .card {
-      background: #181b22;
-      border: 1px solid #2a2f3a;
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-    h1, h2 {
-      margin: 0;
-    }
-    .status {
-      font-size: 0.92rem;
-      color: #9ca3af;
-      margin-bottom: 1rem;
-    }
-    .lock-bar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 1rem;
-      padding: 0.85rem;
-      background: #12151b;
-      border: 1px solid #262b36;
-      border-radius: 8px;
-    }
-    .edit-form {
-      display: none;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-      padding: 0.85rem;
-      background: #12151b;
-      border: 1px solid #262b36;
-      border-radius: 8px;
-    }
-    .edit-form.unlocked {
-      display: flex;
-    }
-    input {
-      background: #1b202b;
-      color: #f3f4f6;
-      border: 1px solid #343b4a;
-      border-radius: 6px;
-      padding: 0.45rem 0.7rem;
-      font-size: 0.92rem;
-    }
-    button {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 0.48rem 0.85rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #1d4ed8;
-    }
-    button.secondary {
-      background: #374151;
-    }
-    button.secondary:hover {
-      background: #4b5563;
-    }
-    button.edit-btn {
-      background: #0f766e;
-      padding: 0.32rem 0.65rem;
-      font-size: 0.82rem;
-    }
-    button.edit-btn:hover {
-      background: #115e59;
-    }
-    button.danger {
-      background: #dc2626;
-      padding: 0.32rem 0.65rem;
-      font-size: 0.82rem;
-    }
-    button.danger:hover {
-      background: #b91c1c;
-    }
-    .pill-unlocked {
-      background: #065f46;
-      color: #d1fae5;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .pill-locked {
-      background: #374151;
-      color: #e5e7eb;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    th, td {
-      text-align: left;
-      padding: 0.75rem;
-      border-bottom: 1px solid #2a2f3a;
-    }
-    th {
-      color: #9ca3af;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-    }
-    .badge-alert {
-      display: inline-block;
-      background: #dc2626;
-      color: #fff;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .log-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .log-list li {
-      padding: 0.65rem 0;
-      border-bottom: 1px solid #242832;
-      font-size: 0.95rem;
-    }
-    .empty {
-      color: #9ca3af;
-      font-style: italic;
-    }
-    .msg {
-      font-size: 0.85rem;
-      color: #fca5a5;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseID — Registro Médico y Emergencias</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f1115;
+  color: #f3f4f6;
+  margin: 0;
+  padding: 2rem;
+}
+
+.container { max-width: 1000px; margin: auto; }
+
+.card {
+  background: #181b22;
+  border: 1px solid #2a2f3a;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.header-row, .profile-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+
+h1, h2, h3 { margin: 0; }
+h1 { font-size: 1.55rem; }
+h2 { font-size: 1.2rem; }
+
+.status {
+  font-size: .92rem;
+  color: #9ca3af;
+  margin-bottom: 1rem;
+}
+
+.lock-bar {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: .85rem;
+  background: #12151b;
+  border: 1px solid #262b36;
+  border-radius: 8px;
+}
+
+.edit-form {
+  display: none;
+  gap: .8rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #12151b;
+  border: 1px solid #262b36;
+  border-radius: 8px;
+}
+
+.edit-form.unlocked { display: flex; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  flex: 1 1 calc(50% - .8rem);
+  min-width: 0;
+}
+
+.field.full { flex-basis: 100%; }
+
+.field label {
+  font-size: .78rem;
+  color: #9ca3af;
+}
+
+.edit-form h3 {
+  color: #60a5fa;
+  font-size: 1rem;
+  border-bottom: 1px solid #343b4a;
+  padding-bottom: .65rem;
+  margin: 1rem 0 .25rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: #1b202b;
+  color: #f3f4f6;
+  border: 1px solid #343b4a;
+  border-radius: 6px;
+  padding: .6rem .7rem;
+  font-size: .92rem;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid #3b82f6;
+  border-color: #3b82f6;
+}
+
+textarea { resize: vertical; min-height: 65px; }
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: .55rem .9rem;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #1d4ed8; }
+button.secondary { background: #374151; }
+button.secondary:hover { background: #4b5563; }
+button.secondary.active { background: #2563eb; }
+button.edit-btn {
+  background: #0f766e;
+  padding: .4rem .7rem;
+}
+button.edit-btn:hover { background: #115e59; }
+button.danger { background: #dc2626; }
+button.danger:hover { background: #b91c1c; }
+
+.pill-unlocked, .pill-locked {
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.pill-unlocked { background: #065f46; color: #d1fae5; }
+.pill-locked { background: #374151; color: #e5e7eb; }
+
+.users-bar {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.form-actions {
+  flex-basis: 100%;
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: .75rem;
+  border-bottom: 1px solid #2a2f3a;
+}
+
+th {
+  color: #9ca3af;
+  font-size: .85rem;
+  text-transform: uppercase;
+}
+
+td.k {
+  color: #9ca3af;
+  font-size: .85rem;
+  width: 35%;
+}
+
+td.k.critical { color: #fca5a5; }
+td.v { font-weight: 600; overflow-wrap: anywhere; }
+td.v .unknown {
+  color: #6b7280;
+  font-weight: 400;
+  font-style: italic;
+}
+
+td.v a { color: #93c5fd; text-decoration: none; }
+td.v a:hover { text-decoration: underline; }
+
+.section-row td {
+  color: #60a5fa;
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .04em;
+  padding-top: 1.3rem;
+  background: #151922;
+}
+
+.badge-alert {
+  display: inline-block;
+  background: #dc2626;
+  color: white;
+  padding: .3rem .55rem;
+  border-radius: 6px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.log-list { list-style: none; padding: 0; margin: 0; }
+.log-list li {
+  padding: .7rem 0;
+  border-bottom: 1px solid #242832;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
+.empty { color: #9ca3af; font-style: italic; }
+.msg { font-size: .85rem; color: #fca5a5; }
+.msg.ok { color: #86efac; }
+
+.profile-photo {
+  width: 75px;
+  height: 75px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #343b4a;
+}
+
+@media(max-width: 600px) {
+  body { padding: .8rem; }
+  .card { padding: 1rem; }
+  .field { flex-basis: 100%; }
+  td.k { width: 40%; }
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <div class="card">
-      <div class="header-row">
-        <h1>PulseID — Registro de Usuarios</h1>
-        <span id="lock-badge" class="pill-locked">Edición bloqueada</span>
-      </div>
-      <div id="status" class="status">Conectando al flujo de alertas en tiempo real...</div>
+<div class="container">
 
-      <div class="lock-bar">
-        <input id="pass-input" type="password" placeholder="Ingresa la clave para modificar" />
-        <button id="unlock-btn" type="button">Ingresar clave</button>
-        <button id="lock-btn" type="button" class="secondary" style="display:none;">Bloquear</button>
-        <span id="auth-msg" class="msg"></span>
+  <div class="card">
+    <div class="header-row">
+      <h1>PulseID — Registro Médico</h1>
+      <span id="lock-badge" class="pill-locked">Edición bloqueada</span>
+    </div>
+
+    <div id="status" class="status" aria-live="polite">
+      Conectando al flujo de alertas en tiempo real...
+    </div>
+
+    <div class="lock-bar">
+      <input id="pass-input" type="password"
+        placeholder="Ingresa la clave para modificar"
+        autocomplete="off">
+      <button id="unlock-btn" type="button">Ingresar clave</button>
+      <button id="lock-btn" type="button" class="secondary"
+        style="display:none">Bloquear</button>
+      <span id="auth-msg" class="msg" aria-live="polite"></span>
+    </div>
+
+    <div id="users-bar" class="users-bar"></div>
+
+    <div class="profile-head">
+      <div style="display:flex;align-items:center;gap:1rem">
+        <img id="p-photo" class="profile-photo"
+          style="display:none" alt="Fotografía del paciente">
+        <div>
+          <h2 id="p-name">—</h2>
+          <div id="p-sub" class="status"></div>
+        </div>
       </div>
 
-      <div id="edit-panel" class="edit-form">
-        <input id="user-name-input" type="text" placeholder="Nombre de usuario" />
-        <input id="user-alert-input" type="text" placeholder="Tipo de alerta / estado" />
-        <input id="user-gesture-input" type="text" placeholder="Gesto (ej. 1_TAP, LONG_PRESS_1S)" />
-        <button id="save-user-btn" type="button">Guardar cambios</button>
+      <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+        <span id="p-alert"></span>
+        <button id="edit-open-btn" type="button" class="edit-btn">
+          Modificar datos
+        </button>
       </div>
+    </div>
 
+    <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Usuario</th>
-            <th>Tipo de Alerta</th>
-            <th>Gesto</th>
-            <th>Última actualización</th>
-            <th>Datos</th>
-          </tr>
+          <tr><th colspan="2">Ficha médica de emergencia</th></tr>
         </thead>
-        <tbody id="users-body"></tbody>
+        <tbody id="profile-body"></tbody>
       </table>
     </div>
 
-    <div class="card">
-      <h2>Historial de Alertas Recibidas</h2>
-      <ul id="alerts-log" class="log-list">
-        <li class="empty">Esperando alertas desde el dispositivo...</li>
-      </ul>
-    </div>
+    <form id="edit-panel" class="edit-form" autocomplete="off">
+
+      <!-- 1. IDENTIFICACIÓN PERSONAL -->
+      <div class="field full"><h3>1. Identificación personal</h3></div>
+
+      <div class="field full">
+        <label for="f-nombre">Nombre completo *</label>
+        <input id="f-nombre" type="text" maxlength="80" required>
+      </div>
+
+      <div class="field">
+        <label for="f-run">RUN / RUT</label>
+        <input id="f-run" type="text" maxlength="12" placeholder="12.345.678-9">
+      </div>
+
+      <div class="field">
+        <label for="f-fecha">Fecha de nacimiento</label>
+        <input id="f-fecha" type="date">
+      </div>
+
+      <div class="field">
+        <label for="f-edad">Edad</label>
+        <input id="f-edad" type="number" min="0" max="120">
+      </div>
+
+      <div class="field">
+        <label for="f-sexo">Sexo</label>
+        <select id="f-sexo">
+          <option value="">Sin registrar</option>
+          <option>Masculino</option>
+          <option>Femenino</option>
+          <option>Otro</option>
+          <option>No especificado</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-nacionalidad">Nacionalidad</label>
+        <input id="f-nacionalidad" type="text" maxlength="50">
+      </div>
+
+      <div class="field">
+        <label for="f-direccion">Dirección / Comuna</label>
+        <input id="f-direccion" type="text" maxlength="150">
+      </div>
+
+      <div class="field full">
+        <label for="f-foto">URL de fotografía</label>
+        <input id="f-foto" type="url" placeholder="https://...">
+      </div>
+
+      <!-- 2. INFORMACIÓN MÉDICA -->
+      <div class="field full"><h3>2. Información médica crítica</h3></div>
+
+      <div class="field">
+        <label for="f-sangre">Grupo sanguíneo</label>
+        <select id="f-sangre">
+          <option value="">Sin registrar</option>
+          <option>O+</option><option>O-</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="f-sangre-verificado">Estado del grupo sanguíneo</label>
+        <select id="f-sangre-verificado">
+          <option value="">Sin registrar</option>
+          <option>No verificado</option>
+          <option>Verificado por laboratorio</option>
+          <option>Verificado por profesional de salud</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="f-alergias">Alergias</label>
+        <textarea id="f-alergias" maxlength="250"
+          placeholder="Medicamentos, alimentos, látex, etc."></textarea>
+      </div>
+
+      <div class="field full">
+        <label for="f-condiciones">Enfermedades crónicas</label>
+        <textarea id="f-condiciones" maxlength="250"
+          placeholder="Diabetes, hipertensión, asma..."></textarea>
+      </div>
+
+      <div class="field full">
+        <label for="f-cardiacas">Antecedentes cardíacos</label>
+        <textarea id="f-cardiacas" maxlength="200"></textarea>
+      </div>
+
+      <div class="field full">
+        <label for="f-neurologicas">Antecedentes neurológicos</label>
+        <textarea id="f-neurologicas" maxlength="200"></textarea>
+      </div>
+
+      <div class="field full">
+        <label for="f-dispositivos">Implantes y dispositivos médicos</label>
+        <input id="f-dispositivos" type="text" maxlength="200"
+          placeholder="Marcapasos, prótesis, stent...">
+      </div>
+
+      <div class="field full">
+        <label for="f-otras">Otras condiciones médicas relevantes</label>
+        <textarea id="f-otras" maxlength="250"></textarea>
+      </div>
+
+      <!-- 3. MEDICAMENTOS -->
+      <div class="field full"><h3>3. Medicamentos y tratamientos</h3></div>
+
+      <div class="field full">
+        <label for="f-medicacion">Medicamentos actuales</label>
+        <textarea id="f-medicacion" maxlength="250"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="f-dosis">Dosis</label>
+        <input id="f-dosis" type="text" maxlength="100" placeholder="Ej: 500 mg">
+      </div>
+
+      <div class="field">
+        <label for="f-frecuencia">Frecuencia</label>
+        <input id="f-frecuencia" type="text" maxlength="100" placeholder="Ej: Cada 8 horas">
+      </div>
+
+      <div class="field">
+        <label for="f-via">Vía de administración</label>
+        <select id="f-via">
+          <option value="">Sin registrar</option>
+          <option>Oral</option>
+          <option>Intravenosa</option>
+          <option>Intramuscular</option>
+          <option>Subcutánea</option>
+          <option>Tópica</option>
+          <option>Inhalatoria</option>
+          <option>Otra</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-fecha-medicacion">Fecha de actualización</label>
+        <input id="f-fecha-medicacion" type="date">
+      </div>
+
+      <div class="field full">
+        <label for="f-tratamientos">Otros tratamientos actuales</label>
+        <textarea id="f-tratamientos" maxlength="250"></textarea>
+      </div>
+
+      <!-- 4. CONTACTOS -->
+      <div class="field full"><h3>4. Contactos de emergencia</h3></div>
+
+      <div class="field">
+        <label for="f-c1n">Contacto principal</label>
+        <input id="f-c1n" type="text" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="f-c1r">Parentesco</label>
+        <input id="f-c1r" type="text" maxlength="50">
+      </div>
+      <div class="field full">
+        <label for="f-c1t">Teléfono principal</label>
+        <input id="f-c1t" type="tel" maxlength="20" placeholder="+56 9...">
+      </div>
+
+      <div class="field">
+        <label for="f-c2n">Contacto secundario</label>
+        <input id="f-c2n" type="text" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="f-c2r">Parentesco</label>
+        <input id="f-c2r" type="text" maxlength="50">
+      </div>
+      <div class="field full">
+        <label for="f-c2t">Teléfono secundario</label>
+        <input id="f-c2t" type="tel" maxlength="20">
+      </div>
+
+      <div class="field">
+        <label for="f-c3n">Contacto alternativo</label>
+        <input id="f-c3n" type="text" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="f-c3r">Parentesco</label>
+        <input id="f-c3r" type="text" maxlength="50">
+      </div>
+      <div class="field full">
+        <label for="f-c3t">Teléfono alternativo</label>
+        <input id="f-c3t" type="tel" maxlength="20">
+      </div>
+
+      <div class="field full">
+        <label for="f-prevision">Previsión de salud</label>
+        <input id="f-prevision" type="text" maxlength="60"
+          placeholder="Fonasa, Isapre...">
+      </div>
+
+      <!-- 5. SIGNOS VITALES -->
+      <div class="field full"><h3>5. Signos vitales y medidas corporales</h3></div>
+
+      <div class="field">
+        <label for="f-presion">Presión arterial</label>
+        <input id="f-presion" type="text" maxlength="20" placeholder="120/80 mmHg">
+      </div>
+
+      <div class="field">
+        <label for="f-fc">Frecuencia cardíaca (LPM)</label>
+        <input id="f-fc" type="number" min="0" max="300">
+      </div>
+
+      <div class="field">
+        <label for="f-saturacion">Saturación de oxígeno (%)</label>
+        <input id="f-saturacion" type="number" min="0" max="100">
+      </div>
+
+      <div class="field">
+        <label for="f-fr">Frecuencia respiratoria (RPM)</label>
+        <input id="f-fr" type="number" min="0" max="100">
+      </div>
+
+      <div class="field">
+        <label for="f-temperatura">Temperatura (°C)</label>
+        <input id="f-temperatura" type="number" min="25" max="45" step="0.1">
+      </div>
+
+      <div class="field">
+        <label for="f-glucosa">Glucosa (mg/dL)</label>
+        <input id="f-glucosa" type="number" min="0" max="1000">
+      </div>
+
+      <div class="field">
+        <label for="f-peso">Peso (kg)</label>
+        <input id="f-peso" type="number" min="0" max="500" step="0.1">
+      </div>
+
+      <div class="field">
+        <label for="f-altura">Altura (cm)</label>
+        <input id="f-altura" type="number" min="0" max="250">
+      </div>
+
+      <div class="field full">
+        <label for="f-fecha-vitales">Fecha y hora de medición</label>
+        <input id="f-fecha-vitales" type="datetime-local">
+      </div>
+
+      <!-- 6. EMERGENCIAS -->
+      <div class="field full"><h3>6. Información especial para emergencias</h3></div>
+
+      <div class="field">
+        <label for="f-epilepsia">Epilepsia</label>
+        <select id="f-epilepsia">
+          <option value="">Sin registrar</option>
+          <option>Sí</option><option>No</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-insulina">Uso de insulina</label>
+        <select id="f-insulina">
+          <option value="">Sin registrar</option>
+          <option>Sí</option><option>No</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-anticoagulantes">Uso de anticoagulantes</label>
+        <select id="f-anticoagulantes">
+          <option value="">Sin registrar</option>
+          <option>Sí</option><option>No</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="f-comunicacion">Dificultades de comunicación</label>
+        <textarea id="f-comunicacion" maxlength="200"
+          placeholder="Idioma, audición, habla, etc."></textarea>
+      </div>
+
+      <div class="field full">
+        <label for="f-instrucciones">Instrucciones médicas / voluntades anticipadas</label>
+        <textarea id="f-instrucciones" maxlength="300"></textarea>
+      </div>
+
+      <div class="field full">
+        <label for="f-observaciones">Observaciones importantes para emergencias</label>
+        <textarea id="f-observaciones" maxlength="300"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button id="save-user-btn" type="submit">Guardar cambios</button>
+        <button id="cancel-edit-btn" type="button" class="secondary">Cancelar</button>
+        <button id="delete-user-btn" type="button" class="danger">Eliminar usuario</button>
+      </div>
+    </form>
   </div>
 
-  <script>
-    const TOPIC = "pulseid-cristian-9842";
-    const STORAGE_KEY = "pulseid_registered_users_v2";
+  <div class="card">
+    <h2>Historial de Alertas Recibidas</h2>
+    <ul id="alerts-log" class="log-list">
+      <li class="empty">Esperando alertas desde el dispositivo...</li>
+    </ul>
+  </div>
 
-    // SHA-256 en hex de la clave por defecto: pulseid2026
-    const ADMIN_KEY_SHA256 = "75d52b6389098d84933b9b59d99983862f268908e4547840b844e853c88225cb";
+</div>
 
-    const DEFAULT_USERS = {
-      "Cristian": {
-        tipo_alerta: "Sin alerta activa",
-        gesto: "-",
-        hora: "Registro inicial"
-      }
-    };
+<script>
+"use strict";
 
-    const statusEl = document.getElementById("status");
-    const usersBodyEl = document.getElementById("users-body");
-    const alertsLogEl = document.getElementById("alerts-log");
-    const passInput = document.getElementById("pass-input");
-    const unlockBtn = document.getElementById("unlock-btn");
-    const lockBtn = document.getElementById("lock-btn");
-    const lockBadge = document.getElementById("lock-badge");
-    const authMsg = document.getElementById("auth-msg");
-    const editPanel = document.getElementById("edit-panel");
-    const userNameInput = document.getElementById("user-name-input");
-    const userAlertInput = document.getElementById("user-alert-input");
-    const userGestureInput = document.getElementById("user-gesture-input");
-    const saveUserBtn = document.getElementById("save-user-btn");
+/* ---------- CONFIGURACIÓN ---------- */
 
-    let isUnlocked = false;
-    let hasReceivedAny = false;
-    let pendingEditUser = null;
-    const registeredUsers = new Map();
+const TOPIC = "pulseid-cristian-9842";
+const STORAGE_KEY = "pulseid_users_v3";
+const LOG_KEY = "pulseid_alert_log_v1";
 
-    function loadSavedUsers() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const entries = Object.entries(parsed);
-          if (entries.length > 0) {
-            for (const [usuario, info] of entries) {
-              registeredUsers.set(usuario, info);
-            }
-            return;
-          }
-        }
-      } catch {}
+const ADMIN_KEY_SHA256 =
+"8bfb6cdfeaec07c374eb53941773fe3daded6bc21d119179600ef60ecc64552a";
 
-      for (const [usuario, info] of Object.entries(DEFAULT_USERS)) {
-        registeredUsers.set(usuario, info);
-      }
-      persistUsers();
+const AUTO_LOCK_MS = 5 * 60 * 1000;
+const MAX_ATTEMPTS = 5;
+const LOCKOUT_MS = 30000;
+const MAX_LOG = 30;
+
+const GESTOS = {
+  "1_TAP": "1 toque",
+  "2_TAP": "2 toques",
+  "3_TAP": "3 toques",
+  "LONG_PRESS_1S": "Pulsación larga (1 s)"
+};
+
+const $ = id => document.getElementById(id);
+
+/* ---------- CAMPOS DEL FORMULARIO ---------- */
+
+const FORM_FIELDS = {
+  "f-nombre": "nombre",
+  "f-run": "run",
+  "f-fecha": "fechaNacimiento",
+  "f-edad": "edad",
+  "f-sexo": "sexo",
+  "f-nacionalidad": "nacionalidad",
+  "f-direccion": "direccion",
+  "f-foto": "foto",
+
+  "f-sangre": "sangre",
+  "f-sangre-verificado": "sangreVerificado",
+  "f-alergias": "alergias",
+  "f-condiciones": "condiciones",
+  "f-cardiacas": "cardiacas",
+  "f-neurologicas": "neurologicas",
+  "f-dispositivos": "dispositivos",
+  "f-otras": "otras",
+
+  "f-medicacion": "medicacion",
+  "f-dosis": "dosis",
+  "f-frecuencia": "frecuencia",
+  "f-via": "via",
+  "f-fecha-medicacion": "fechaMedicacion",
+  "f-tratamientos": "tratamientos",
+
+  "f-c1n": "c1Nombre",
+  "f-c1r": "c1Relacion",
+  "f-c1t": "c1Tel",
+  "f-c2n": "c2Nombre",
+  "f-c2r": "c2Relacion",
+  "f-c2t": "c2Tel",
+  "f-c3n": "c3Nombre",
+  "f-c3r": "c3Relacion",
+  "f-c3t": "c3Tel",
+  "f-prevision": "prevision",
+
+  "f-presion": "presion",
+  "f-fc": "fc",
+  "f-saturacion": "saturacion",
+  "f-fr": "fr",
+  "f-temperatura": "temperatura",
+  "f-glucosa": "glucosa",
+  "f-peso": "peso",
+  "f-altura": "altura",
+  "f-fecha-vitales": "fechaVitales",
+
+  "f-epilepsia": "epilepsia",
+  "f-insulina": "insulina",
+  "f-anticoagulantes": "anticoagulantes",
+  "f-comunicacion": "comunicacion",
+  "f-instrucciones": "instrucciones",
+  "f-observaciones": "observaciones"
+};
+
+/* ---------- FILAS DEL PERFIL ---------- */
+
+const ROWS = [
+  { section: "1. IDENTIFICACIÓN PERSONAL" },
+  { label: "Nombre completo", get: u => u.nombre },
+  { label: "RUN / RUT", get: u => u.run },
+  { label: "Fecha de nacimiento", get: u => formatDate(u.fechaNacimiento) },
+  { label: "Edad", get: u => u.edad !== "" ? u.edad + " años" : "" },
+  { label: "Sexo", get: u => u.sexo },
+  { label: "Nacionalidad", get: u => u.nacionalidad },
+  { label: "Dirección / Comuna", get: u => u.direccion },
+
+  { section: "2. INFORMACIÓN MÉDICA CRÍTICA" },
+  { label: "Grupo sanguíneo", critical: true, get: u => u.sangre },
+  { label: "Verificación sanguínea", get: u => u.sangreVerificado },
+  { label: "Alergias", critical: true, get: u => u.alergias },
+  { label: "Enfermedades crónicas", critical: true, get: u => u.condiciones },
+  { label: "Antecedentes cardíacos", critical: true, get: u => u.cardiacas },
+  { label: "Antecedentes neurológicos", critical: true, get: u => u.neurologicas },
+  { label: "Dispositivos implantados", critical: true, get: u => u.dispositivos },
+  { label: "Otras condiciones", get: u => u.otras },
+
+  { section: "3. MEDICAMENTOS Y TRATAMIENTOS" },
+  { label: "Medicamentos actuales", critical: true, get: u => u.medicacion },
+  { label: "Dosis", get: u => u.dosis },
+  { label: "Frecuencia", get: u => u.frecuencia },
+  { label: "Vía de administración", get: u => u.via },
+  { label: "Actualización de medicamentos", get: u => formatDate(u.fechaMedicacion) },
+  { label: "Otros tratamientos", get: u => u.tratamientos },
+
+  { section: "4. CONTACTOS DE EMERGENCIA" },
+  { label: "Contacto principal", contact: ["c1Nombre", "c1Relacion", "c1Tel"] },
+  { label: "Contacto secundario", contact: ["c2Nombre", "c2Relacion", "c2Tel"] },
+  { label: "Contacto alternativo", contact: ["c3Nombre", "c3Relacion", "c3Tel"] },
+  { label: "Previsión de salud", get: u => u.prevision },
+
+  { section: "5. SIGNOS VITALES Y MEDIDAS CORPORALES" },
+  { label: "Presión arterial", get: u => u.presion },
+  { label: "Frecuencia cardíaca", get: u => u.fc !== "" ? u.fc + " LPM" : "" },
+  { label: "Saturación de oxígeno", get: u => u.saturacion !== "" ? u.saturacion + "%" : "" },
+  { label: "Frecuencia respiratoria", get: u => u.fr !== "" ? u.fr + " RPM" : "" },
+  { label: "Temperatura", get: u => u.temperatura !== "" ? u.temperatura + " °C" : "" },
+  { label: "Glucosa", get: u => u.glucosa !== "" ? u.glucosa + " mg/dL" : "" },
+  { label: "Peso", get: u => u.peso !== "" ? u.peso + " kg" : "" },
+  { label: "Altura", get: u => u.altura !== "" ? u.altura + " cm" : "" },
+  { label: "Fecha de medición", get: u => formatDateTime(u.fechaVitales) },
+
+  { section: "6. INFORMACIÓN ESPECIAL PARA EMERGENCIAS" },
+  { label: "Epilepsia", critical: true, get: u => u.epilepsia },
+  { label: "Uso de insulina", critical: true, get: u => u.insulina },
+  { label: "Anticoagulantes", critical: true, get: u => u.anticoagulantes },
+  { label: "Dificultades de comunicación", get: u => u.comunicacion },
+  { label: "Instrucciones médicas", get: u => u.instrucciones },
+  { label: "Observaciones", get: u => u.observaciones },
+  { label: "Última actualización del perfil", get: u => u.actualizado }
+];
+
+/* ---------- ELEMENTOS ---------- */
+
+const statusEl = $("status");
+const alertsLogEl = $("alerts-log");
+const passInput = $("pass-input");
+const unlockBtn = $("unlock-btn");
+const lockBtn = $("lock-btn");
+const lockBadge = $("lock-badge");
+const authMsg = $("auth-msg");
+const editPanel = $("edit-panel");
+const usersBar = $("users-bar");
+const profileBody = $("profile-body");
+const editOpenBtn = $("edit-open-btn");
+const deleteBtn = $("delete-user-btn");
+
+/* ---------- ESTADO ---------- */
+
+let users = [];
+let selectedId = null;
+let creatingNew = false;
+let isUnlocked = false;
+let failedAttempts = 0;
+let lockedUntil = 0;
+let lastActivity = Date.now();
+let alertLog = [];
+let eventSource = null;
+
+/* ---------- UTILIDADES ---------- */
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function newId() {
+  return "u" + Date.now().toString(36) +
+    Math.random().toString(36).slice(2, 7);
+}
+
+function telHref(tel) {
+  const clean = String(tel || "").replace(/[^\d+]/g, "");
+  return clean.length >= 6 ? "tel:" + clean : "";
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  const parts = value.split("-");
+  if (parts.length !== 3) return value;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function formatDateTime(value) {
+  if (!value) return "";
+  const parts = value.split("T");
+  return formatDate(parts[0]) + (parts[1] ? " " + parts[1] : "");
+}
+
+function emptyUser(nombre = "") {
+  const u = {
+    id: newId(),
+
+    nombre: "",
+    run: "",
+    fechaNacimiento: "",
+    edad: "",
+    sexo: "",
+    nacionalidad: "",
+    direccion: "",
+    foto: "",
+
+    sangre: "",
+    sangreVerificado: "",
+    alergias: "",
+    condiciones: "",
+    cardiacas: "",
+    neurologicas: "",
+    dispositivos: "",
+    otras: "",
+
+    medicacion: "",
+    dosis: "",
+    frecuencia: "",
+    via: "",
+    fechaMedicacion: "",
+    tratamientos: "",
+
+    c1Nombre: "",
+    c1Relacion: "",
+    c1Tel: "",
+    c2Nombre: "",
+    c2Relacion: "",
+    c2Tel: "",
+    c3Nombre: "",
+    c3Relacion: "",
+    c3Tel: "",
+    prevision: "",
+
+    presion: "",
+    fc: "",
+    saturacion: "",
+    fr: "",
+    temperatura: "",
+    glucosa: "",
+    peso: "",
+    altura: "",
+    fechaVitales: "",
+
+    epilepsia: "",
+    insulina: "",
+    anticoagulantes: "",
+    comunicacion: "",
+    instrucciones: "",
+    observaciones: "",
+
+    ultimaAlerta: null,
+    actualizado: ""
+  };
+
+  u.nombre = nombre;
+  return u;
+}
+
+function currentUser() {
+  return users.find(u => u.id === selectedId) || null;
+}
+
+/* ---------- SHA-256 ---------- */
+
+function sha256Fallback(bytes) {
+  const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+
+  const isPrime = n => {
+    for (let i = 2; i * i <= n; i++) {
+      if (n % i === 0) return false;
+    }
+    return true;
+  };
+
+  const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
+  const K = [], H = [];
+
+  for (let c = 2, n = 0; n < 64; c++) {
+    if (isPrime(c)) {
+      if (n < 8) H[n] = frac(Math.pow(c, 1 / 2));
+      K[n++] = frac(Math.pow(c, 1 / 3));
+    }
+  }
+
+  const l = bytes.length;
+  const padded = new Uint8Array(((l + 9 + 63) >> 6) << 6);
+  padded.set(bytes);
+  padded[l] = 0x80;
+
+  const dv = new DataView(padded.buffer);
+  dv.setUint32(padded.length - 8, Math.floor((l * 8) / 4294967296));
+  dv.setUint32(padded.length - 4, (l * 8) >>> 0);
+
+  const w = new Int32Array(64);
+
+  for (let off = 0; off < padded.length; off += 64) {
+    for (let i = 0; i < 16; i++) {
+      w[i] = dv.getInt32(off + i * 4);
     }
 
-    function persistUsers() {
-      const obj = Object.fromEntries(registeredUsers.entries());
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(7, w[i - 15]) ^
+        rotr(18, w[i - 15]) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(17, w[i - 2]) ^
+        rotr(19, w[i - 2]) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
     }
 
-    async function sha256Hex(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    let [a, b, c, d, e, f, g, h] = H;
+
+    for (let i = 0; i < 64; i++) {
+      const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) | 0;
+
+      h = g; g = f; f = e;
+      e = (d + t1) | 0;
+      d = c; c = b; b = a;
+      a = (t1 + t2) | 0;
     }
 
-    function setUnlockedState(unlocked) {
-      isUnlocked = unlocked;
-      editPanel.classList.toggle("unlocked", unlocked);
-      lockBtn.style.display = unlocked ? "" : "none";
-      unlockBtn.style.display = unlocked ? "none" : "";
-      passInput.style.display = unlocked ? "none" : "";
-      lockBadge.className = unlocked ? "pill-unlocked" : "pill-locked";
-      lockBadge.textContent = unlocked ? "Edición desbloqueada" : "Edición bloqueada";
-      authMsg.textContent = "";
+    const v = [a, b, c, d, e, f, g, h];
 
-      if (unlocked && pendingEditUser && registeredUsers.has(pendingEditUser)) {
-        const info = registeredUsers.get(pendingEditUser);
-        userNameInput.value = pendingEditUser;
-        userAlertInput.value = info.tipo_alerta;
-        userGestureInput.value = info.gesto;
-        pendingEditUser = null;
-      }
-
-      renderUsersTable();
+    for (let i = 0; i < 8; i++) {
+      H[i] = (H[i] + v[i]) | 0;
     }
+  }
 
-    function requestPasswordForEdit(usuario) {
-      pendingEditUser = usuario;
-      authMsg.textContent = `Ingresa la clave para modificar los datos de ${usuario}.`;
-      passInput.focus();
-    }
+  return H.map(x =>
+    (x >>> 0).toString(16).padStart(8, "0")
+  ).join("");
+}
 
-    function renderUsersTable() {
-      if (registeredUsers.size === 0) {
-        usersBodyEl.innerHTML = `
-          <tr>
-            <td colspan="5" class="empty">No hay usuarios registrados.</td>
-          </tr>`;
-        return;
-      }
+async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);
 
-      usersBodyEl.innerHTML = "";
-      for (const [usuario, info] of registeredUsers.entries()) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${escapeHtml(usuario)}</strong></td>
-          <td><span class="badge-alert">${escapeHtml(info.tipo_alerta)}</span></td>
-          <td>${escapeHtml(info.gesto)}</td>
-          <td>${escapeHtml(info.hora)}</td>
-          <td>
-            <button type="button" class="edit-btn" data-edit-user="${escapeHtml(usuario)}">Modificar</button>
-            ${isUnlocked ? `<button type="button" class="danger" data-delete-user="${escapeHtml(usuario)}">Eliminar</button>` : ""}
-          </td>
-        `;
-        usersBodyEl.appendChild(tr);
-      }
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", bytes);
+    return [...new Uint8Array(buf)]
+      .map(b => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
 
-      usersBodyEl.querySelectorAll("[data-edit-user]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-edit-user");
-          if (!isUnlocked) {
-            requestPasswordForEdit(target);
-            return;
-          }
-          const info = registeredUsers.get(target);
-          if (info) {
-            userNameInput.value = target;
-            userAlertInput.value = info.tipo_alerta;
-            userGestureInput.value = info.gesto;
-            userAlertInput.focus();
-          }
-        });
-      });
+  return sha256Fallback(bytes);
+}
 
-      if (isUnlocked) {
-        usersBodyEl.querySelectorAll("[data-delete-user]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const target = btn.getAttribute("data-delete-user");
-            registeredUsers.delete(target);
-            persistUsers();
-            renderUsersTable();
-          });
-        });
+/* ---------- ALMACENAMIENTO ---------- */
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if (raw) {
+      const parsed = JSON.parse(raw);
+
+      if (Array.isArray(parsed)) {
+        users = parsed.map(oldUser =>
+          Object.assign(emptyUser(), oldUser)
+        );
       }
     }
+  } catch (error) {
+    console.error("Error cargando usuarios:", error);
+  }
 
-    function prependLog(entryText) {
-      if (!hasReceivedAny) {
-        alertsLogEl.innerHTML = "";
-        hasReceivedAny = true;
-      }
-      const li = document.createElement("li");
-      li.textContent = entryText;
-      alertsLogEl.prepend(li);
+  if (!users.length) {
+    users = [emptyUser("Cristian")];
+    persistUsers();
+  }
+
+  selectedId = users[0].id;
+
+  try {
+    const rawLog = localStorage.getItem(LOG_KEY);
+    if (rawLog) {
+      const parsed = JSON.parse(rawLog);
+      if (Array.isArray(parsed)) alertLog = parsed;
     }
+  } catch (error) {
+    console.error("Error cargando alertas:", error);
+  }
+}
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
+function persistUsers() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+  } catch (error) {
+    setMsg("No se pudieron guardar los datos en este navegador.");
+    console.error(error);
+  }
+}
 
-    async function tryUnlock() {
-      const entered = passInput.value;
-      if (!entered) {
-        authMsg.textContent = "Ingresa la clave para continuar.";
-        return;
-      }
-      const hash = await sha256Hex(entered);
-      if (hash === ADMIN_KEY_SHA256) {
-        passInput.value = "";
-        setUnlockedState(true);
+function persistLog() {
+  try {
+    localStorage.setItem(
+      LOG_KEY,
+      JSON.stringify(alertLog.slice(0, MAX_LOG))
+    );
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+/* ---------- MENSAJES ---------- */
+
+function setMsg(text, ok = false) {
+  authMsg.textContent = text;
+  authMsg.className = "msg" + (ok ? " ok" : "");
+}
+
+/* ---------- FORMULARIO ---------- */
+
+function fillForm(u) {
+  Object.entries(FORM_FIELDS).forEach(([elementId, property]) => {
+    $(elementId).value = u[property] ?? "";
+  });
+}
+
+function readForm() {
+  const data = {};
+
+  Object.entries(FORM_FIELDS).forEach(([elementId, property]) => {
+    data[property] = $(elementId).value.trim();
+  });
+
+  return data;
+}
+
+/* ---------- USUARIOS ---------- */
+
+function renderUsersBar() {
+  usersBar.innerHTML = "";
+
+  users.forEach(u => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "secondary" +
+      (u.id === selectedId && !creatingNew ? " active" : "");
+    b.textContent = u.nombre || "Sin nombre";
+
+    b.addEventListener("click", () => {
+      selectedId = u.id;
+      creatingNew = false;
+      if (isUnlocked) fillForm(u);
+      renderAll();
+    });
+
+    usersBar.appendChild(b);
+  });
+
+  if (isUnlocked) {
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "secondary" + (creatingNew ? " active" : "");
+    add.textContent = "+ Nuevo usuario";
+
+    add.addEventListener("click", () => {
+      creatingNew = true;
+      fillForm(emptyUser());
+      renderAll();
+      $("f-nombre").focus();
+    });
+
+    usersBar.appendChild(add);
+  }
+}
+
+function valueCell(value) {
+  return value !== "" && value !== null && value !== undefined
+    ? escapeHtml(value)
+    : '<span class="unknown">Sin registrar</span>';
+}
+
+/* ---------- PERFIL MÉDICO ---------- */
+
+function renderProfile() {
+  const u = currentUser();
+
+  if (!u || creatingNew) {
+    $("p-name").textContent = creatingNew ? "Nuevo usuario" : "—";
+    $("p-sub").textContent = "";
+    $("p-alert").innerHTML = "";
+    $("p-photo").style.display = "none";
+
+    profileBody.innerHTML = creatingNew
+      ? '<tr><td colspan="2" class="empty">Completa el formulario y guarda los cambios.</td></tr>'
+      : '<tr><td colspan="2" class="empty">No hay usuarios registrados.</td></tr>';
+
+    return;
+  }
+
+  $("p-name").textContent = u.nombre || "Sin nombre";
+
+  $("p-sub").textContent =
+    [u.run, u.edad !== "" ? u.edad + " años" : ""]
+      .filter(Boolean).join(" · ") || "Identificación sin registrar";
+
+  const photo = $("p-photo");
+  if (u.foto) {
+    try {
+      const url = new URL(u.foto);
+      if (url.protocol === "https:" || url.protocol === "http:") {
+        photo.src = url.href;
+        photo.style.display = "block";
       } else {
-        authMsg.textContent = "Clave incorrecta.";
+        photo.style.display = "none";
       }
+    } catch {
+      photo.style.display = "none";
+    }
+  } else {
+    photo.style.display = "none";
+  }
+
+  if (u.ultimaAlerta) {
+    const a = u.ultimaAlerta;
+    $("p-alert").innerHTML =
+      `<span class="badge-alert">Última alerta: ${escapeHtml(a.tipo)}${a.gesto ? " · " + escapeHtml(a.gesto) : ""} · ${escapeHtml(a.hora)}</span>`;
+  } else {
+    $("p-alert").innerHTML =
+      '<span class="empty">Sin alertas registradas</span>';
+  }
+
+  profileBody.innerHTML = "";
+
+  ROWS.forEach(row => {
+    if (row.section) {
+      const tr = document.createElement("tr");
+      tr.className = "section-row";
+      tr.innerHTML = `<td colspan="2">${escapeHtml(row.section)}</td>`;
+      profileBody.appendChild(tr);
+      return;
     }
 
-    unlockBtn.addEventListener("click", tryUnlock);
-    passInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") tryUnlock();
-    });
+    const tr = document.createElement("tr");
+    let valueHtml;
 
-    lockBtn.addEventListener("click", () => {
-      setUnlockedState(false);
-    });
+    if (row.contact) {
+      const [nameKey, relationKey, telKey] = row.contact;
+      const nombre = u[nameKey];
+      const relacion = u[relationKey];
+      const tel = u[telKey];
 
-    saveUserBtn.addEventListener("click", () => {
-      if (!isUnlocked) {
-        authMsg.textContent = "Debes ingresar la clave primero.";
-        return;
-      }
-      const name = userNameInput.value.trim();
-      const alertType = userAlertInput.value.trim() || "Sin alerta activa";
-      const gesture = userGestureInput.value.trim() || "-";
-      if (!name) return;
+      const href = telHref(tel);
 
-      registeredUsers.set(name, {
-        tipo_alerta: alertType,
-        gesto: gesture,
-        hora: new Date().toLocaleTimeString("es-CL")
-      });
-      persistUsers();
-      renderUsersTable();
-      userNameInput.value = "";
-      userAlertInput.value = "";
-      userGestureInput.value = "";
-      authMsg.textContent = `Datos de ${name} actualizados.`;
-    });
+      const parts = [
+        nombre ? escapeHtml(nombre) : "",
+        relacion ? escapeHtml("(" + relacion + ")") : "",
+        tel
+          ? (href
+              ? `<a href="${escapeHtml(href)}">${escapeHtml(tel)}</a>`
+              : escapeHtml(tel))
+          : ""
+      ].filter(Boolean);
 
-    loadSavedUsers();
-    renderUsersTable();
+      valueHtml = parts.length ? parts.join(" · ") : valueCell("");
+    } else {
+      valueHtml = valueCell(row.get(u));
+    }
 
-    const source = new EventSource(`https://ntfy.sh/${TOPIC}/sse`);
+    tr.innerHTML = `
+      <td class="k${row.critical ? " critical" : ""}">
+        ${row.critical ? "⚠ " : ""}${escapeHtml(row.label)}
+      </td>
+      <td class="v">${valueHtml}</td>
+    `;
 
-    source.onopen = () => {
-      statusEl.textContent = `Conectado en tiempo real al canal "${TOPIC}".`;
+    profileBody.appendChild(tr);
+  });
+}
+
+function renderAll() {
+  renderUsersBar();
+  renderProfile();
+
+  deleteBtn.style.display =
+    !creatingNew && users.length > 1 ? "" : "none";
+}
+
+/* ---------- BLOQUEO Y DESBLOQUEO ---------- */
+
+function setUnlockedState(unlocked) {
+  isUnlocked = unlocked;
+  lastActivity = Date.now();
+
+  editPanel.classList.toggle("unlocked", unlocked);
+
+  lockBtn.style.display = unlocked ? "" : "none";
+  unlockBtn.style.display = unlocked ? "none" : "";
+  passInput.style.display = unlocked ? "none" : "";
+
+  lockBadge.className = unlocked
+    ? "pill-unlocked"
+    : "pill-locked";
+
+  lockBadge.textContent = unlocked
+    ? "Edición desbloqueada"
+    : "Edición bloqueada";
+
+  setMsg("");
+
+  if (unlocked) {
+    const u = currentUser();
+    if (u && !creatingNew) fillForm(u);
+  } else {
+    creatingNew = false;
+    editPanel.reset();
+  }
+
+  renderAll();
+}
+
+async function tryUnlock() {
+  const now = Date.now();
+
+  if (now < lockedUntil) {
+    setMsg(
+      `Demasiados intentos. Espera ${Math.ceil((lockedUntil - now) / 1000)} s.`
+    );
+    return;
+  }
+
+  const entered = passInput.value;
+
+  if (!entered) {
+    setMsg("Ingresa la clave para continuar.");
+    return;
+  }
+
+  let hash;
+
+  try {
+    hash = await sha256Hex(entered);
+  } catch {
+    setMsg("No se pudo verificar la clave.");
+    return;
+  }
+
+  if (hash === ADMIN_KEY_SHA256) {
+    failedAttempts = 0;
+    passInput.value = "";
+    setUnlockedState(true);
+  } else {
+    failedAttempts++;
+    passInput.value = "";
+
+    if (failedAttempts >= MAX_ATTEMPTS) {
+      failedAttempts = 0;
+      lockedUntil = Date.now() + LOCKOUT_MS;
+      setMsg("Demasiados intentos fallidos. Espera 30 segundos.");
+    } else {
+      setMsg("Clave incorrecta.");
+    }
+  }
+}
+
+unlockBtn.addEventListener("click", tryUnlock);
+
+passInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") tryUnlock();
+});
+
+lockBtn.addEventListener("click", () => {
+  setUnlockedState(false);
+});
+
+editOpenBtn.addEventListener("click", () => {
+  if (!isUnlocked) {
+    setMsg("Ingresa la clave para modificar los datos.");
+    passInput.focus();
+    return;
+  }
+
+  creatingNew = false;
+  const u = currentUser();
+
+  if (u) fillForm(u);
+
+  renderAll();
+  $("f-nombre").focus();
+});
+
+/* ---------- BLOQUEO AUTOMÁTICO ---------- */
+
+["click", "keydown", "input"].forEach(evt => {
+  document.addEventListener(evt, () => {
+    lastActivity = Date.now();
+  });
+});
+
+setInterval(() => {
+  if (isUnlocked && Date.now() - lastActivity > AUTO_LOCK_MS) {
+    setUnlockedState(false);
+    setMsg("Edición bloqueada por inactividad.");
+  }
+}, 15000);
+
+/* ---------- GUARDAR USUARIO ---------- */
+
+editPanel.addEventListener("submit", e => {
+  e.preventDefault();
+
+  if (!isUnlocked) {
+    setMsg("Debes ingresar la clave primero.");
+    return;
+  }
+
+  const nombre = $("f-nombre").value.trim();
+
+  if (!nombre) {
+    setMsg("El nombre es obligatorio.");
+    return;
+  }
+
+  const edadRaw = $("f-edad").value.trim();
+  const edad = edadRaw === ""
+    ? ""
+    : Math.min(120, Math.max(0, parseInt(edadRaw, 10) || 0));
+
+  const data = {
+    ...readForm(),
+    nombre,
+    edad,
+    actualizado: new Date().toLocaleString("es-CL")
+  };
+
+  if (creatingNew) {
+    const u = Object.assign(emptyUser(), data);
+    users.push(u);
+    selectedId = u.id;
+    creatingNew = false;
+  } else {
+    const u = currentUser();
+    if (u) Object.assign(u, data);
+  }
+
+  persistUsers();
+
+  if (!creatingNew) {
+    const u = currentUser();
+    if (u) fillForm(u);
+  }
+
+  renderAll();
+  setMsg(`Datos de ${nombre} actualizados correctamente.`, true);
+});
+
+/* ---------- CANCELAR ---------- */
+
+$("cancel-edit-btn").addEventListener("click", () => {
+  creatingNew = false;
+
+  const u = currentUser();
+  if (u) fillForm(u);
+
+  renderAll();
+  setMsg("");
+});
+
+/* ---------- ELIMINAR USUARIO ---------- */
+
+deleteBtn.addEventListener("click", () => {
+  if (!isUnlocked || users.length <= 1) return;
+
+  const u = currentUser();
+  if (!u) return;
+
+  if (!confirm(
+    `¿Eliminar a ${u.nombre || "este usuario"}? Esta acción no se puede deshacer.`
+  )) return;
+
+  users = users.filter(x => x.id !== u.id);
+  selectedId = users[0].id;
+
+  persistUsers();
+  fillForm(users[0]);
+  renderAll();
+
+  setMsg("Usuario eliminado.", true);
+});
+
+/* ---------- HISTORIAL DE ALERTAS ---------- */
+
+function renderLog() {
+  alertsLogEl.innerHTML = "";
+
+  if (!alertLog.length) {
+    alertsLogEl.innerHTML =
+      '<li class="empty">Esperando alertas desde el dispositivo...</li>';
+    return;
+  }
+
+  alertLog.slice(0, MAX_LOG).forEach(entry => {
+    const li = document.createElement("li");
+    li.textContent = entry;
+    alertsLogEl.appendChild(li);
+  });
+}
+
+function clip(value, max = 80) {
+  return String(value ?? "")
+    .replace(/[\r\n]+/g, " ")
+    .trim()
+    .slice(0, max);
+}
+
+/* ---------- RECEPCIÓN DE ALERTAS ---------- */
+
+function handleAlertData(rawData) {
+  let outer;
+
+  try {
+    outer = JSON.parse(rawData);
+  } catch {
+    return;
+  }
+
+  if (!outer || outer.event !== "message") return;
+
+  let payload;
+
+  try {
+    payload = JSON.parse(outer.message);
+
+    if (!payload || typeof payload !== "object") {
+      throw new Error("Formato inválido");
+    }
+  } catch {
+    payload = {
+      usuario: "",
+      tipo_alerta: outer.message,
+      gesto: "-"
+    };
+  }
+
+  const usuario = clip(payload.usuario, 60);
+  const tipo = clip(payload.tipo_alerta, 80) || "Alerta PulseID";
+  const gestoRaw = clip(payload.gesto, 40);
+
+  const gesto = gestoRaw && gestoRaw !== "-"
+    ? (GESTOS[gestoRaw] || gestoRaw)
+    : "";
+
+  const hora = new Date().toLocaleTimeString("es-CL");
+
+  const match = usuario
+    ? users.find(u =>
+        String(u.nombre || "").trim().toLowerCase() ===
+        usuario.toLowerCase()
+      )
+    : null;
+
+  let texto;
+
+  if (match) {
+    match.ultimaAlerta = { tipo, gesto, hora };
+    persistUsers();
+
+    texto = `[${hora}] ${match.nombre} envió: ${tipo}${gesto ? " (" + gesto + ")" : ""}`;
+  } else {
+    texto = `[${hora}] Usuario no registrado${usuario ? " (" + usuario + ")" : ""}: ${tipo}${gesto ? " (" + gesto + ")" : ""}`;
+  }
+
+  alertLog.unshift(texto);
+  alertLog = alertLog.slice(0, MAX_LOG);
+
+  persistLog();
+  renderLog();
+  renderProfile();
+}
+
+/* ---------- CONEXIÓN NTFY ---------- */
+
+function connectAlerts() {
+  if (!("EventSource" in window)) {
+    statusEl.textContent = "Este navegador no admite conexión SSE.";
+    return;
+  }
+
+  try {
+    eventSource = new EventSource(
+      `https://ntfy.sh/${encodeURIComponent(TOPIC)}/sse`
+    );
+
+    eventSource.onopen = () => {
+      statusEl.textContent =
+        `Conectado en tiempo real al canal "${TOPIC}".`;
     };
 
-    source.onmessage = (event) => {
-      const outer = JSON.parse(event.data);
-      if (outer.event !== "message") return;
-
-      let payload;
-      try {
-        payload = JSON.parse(outer.message);
-      } catch {
-        payload = {
-          usuario: "Cristian",
-          tipo_alerta: outer.message,
-          gesto: "-"
-        };
-      }
-
-      const usuario = payload.usuario || "Cristian";
-      const tipoAlerta = payload.tipo_alerta || "Alerta PulseID";
-      const gesto = payload.gesto || "-";
-      const hora = new Date().toLocaleTimeString("es-CL");
-
-      registeredUsers.set(usuario, {
-        tipo_alerta: tipoAlerta,
-        gesto: gesto,
-        hora: hora
-      });
-      persistUsers();
-      renderUsersTable();
-      prependLog(`[${hora}] ${usuario} envió: ${tipoAlerta} (${gesto})`);
+    eventSource.onmessage = event => {
+      handleAlertData(event.data);
     };
 
-    source.onerror = () => {
-      statusEl.textContent = "Reconectando al canal de alertas...";
+    eventSource.onerror = () => {
+      statusEl.textContent =
+        "Conexión interrumpida. Intentando reconectar...";
     };
-  </script>
+
+  } catch (error) {
+    statusEl.textContent =
+      "No se pudo conectar al canal de alertas.";
+    console.error(error);
+  }
+}
+
+/* ---------- INICIO ---------- */
+
+loadData();
+
+fillForm(currentUser());
+renderAll();
+renderLog();
+connectAlerts();
+
+</script>
 </body>
 </html>
+

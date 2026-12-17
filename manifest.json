@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "PulseID — Ficha médica de emergencia",
+  "short_name": "PulseID",
+  "description": "Ficha médica de emergencia con perfiles protegidos por clave. Funciona sin conexión.",
+  "lang": "es-CL",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060a14",
+  "theme_color": "#060a14",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

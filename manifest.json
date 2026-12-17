@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "./pulseid_completo.html",
   "name": "PulseID — Ficha médica de emergencia",
   "short_name": "PulseID",
   "description": "Ficha médica de emergencia con perfiles protegidos por clave. Funciona sin conexión.",
   "lang": "es-CL",
-  "start_url": "./index.html",
+  "start_url": "./pulseid_completo.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

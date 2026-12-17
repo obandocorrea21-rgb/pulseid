@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#060a14">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="PulseID">
-    <title>PulseID · Presentación y Ficha Médica</title>
+    <title>PulseID · Presentación del producto</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -33,7 +30,6 @@
         .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
         section{scroll-margin-top:80px;}
 
-        /* Header */
         header{
             position:sticky;top:0;z-index:50;background:rgba(6,10,20,0.85);backdrop-filter:blur(10px);
             border-bottom:1px solid var(--border);
@@ -59,17 +55,15 @@
         .btn-install:hover{background:#2bbd8b;}
         @media (max-width:900px){ nav ul{display:none;} }
 
-        /* Hero */
         .hero{
-            padding:84px 0 60px;
+            padding:90px 0 60px;
             background:radial-gradient(ellipse 900px 500px at 80% -10%, #10203f 0%, transparent 60%);
         }
         .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
-        .eyebrow{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-2);font-weight:600;margin-bottom:14px;}
+        .eyebrow{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-2);font-weight:600;margin-bottom:16px;}
         .hero h1{font-size:44px;line-height:1.15;margin-bottom:20px;}
         .hero p.lead{font-size:17px;color:var(--text-muted);max-width:480px;margin-bottom:32px;}
         .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
-
         .hero-image-container{
             border-radius:16px;overflow:hidden;border:1px solid var(--border);
             box-shadow:0 30px 60px -20px rgba(0,0,0,0.7);background:var(--surface);
@@ -77,12 +71,10 @@
         .hero-image-container img{width:100%;height:auto;display:block;}
         @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} .hero h1{font-size:34px;} .hero p.lead{max-width:100%;} }
 
-        /* Sections */
-        .sec-head{max-width:620px;margin-bottom:40px;}
-        .sec-head p{color:var(--text-muted);margin-top:10px;}
+        .sec-head{max-width:600px;margin-bottom:44px;}
+        .sec-head p{color:var(--text-muted);margin-top:8px;}
         section.block{padding:80px 0;border-top:1px solid var(--border);}
 
-        /* Problema */
         .problem-box{
             background:var(--surface);border:1px solid var(--border);border-radius:16px;
             padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:36px;
@@ -91,13 +83,12 @@
         .problem-box .col p{font-size:15.5px;color:#c4cce4;}
         @media (max-width:768px){ .problem-box{grid-template-columns:1fr;} }
 
-        /* Cómo funciona */
         .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-        .step{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px 22px;}
+        .step{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 22px;}
         .step .num{
             width:38px;height:38px;border-radius:10px;background:var(--accent-dim);border:1px solid #24356b;
             color:var(--accent-2);font-weight:700;font-family:'Space Grotesk',sans-serif;
-            display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:16px;
+            display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:16px;
         }
         .step h3{font-size:17px;margin-bottom:10px;}
         .step p{font-size:14px;color:var(--text-muted);}
@@ -106,10 +97,9 @@
         .step.pol .zone-tag{background:#0d1e33;color:var(--pol);}
         .step.fire .zone-tag{background:#301316;color:var(--fire);}
         .step.contact .zone-tag{background:#111c38;color:#818cf8;}
-        @media (max-width:980px){ .steps{grid-template-columns:1fr 1fr;} }
+        @media (max-width:960px){ .steps{grid-template-columns:1fr 1fr;} }
         @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
 
-        /* Características */
         .features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
         .feature{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 20px;}
         .feature .ico{font-size:22px;margin-bottom:14px;}
@@ -118,7 +108,6 @@
         @media (max-width:900px){ .features{grid-template-columns:1fr 1fr;} }
         @media (max-width:520px){ .features{grid-template-columns:1fr;} }
 
-        /* Especificaciones físicas */
         .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
         .spec{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;}
         .spec h4{font-size:14.5px;margin-bottom:8px;color:var(--accent-2);}
@@ -126,84 +115,6 @@
         @media (max-width:820px){ .spec-grid{grid-template-columns:1fr 1fr;} }
         @media (max-width:520px){ .spec-grid{grid-template-columns:1fr;} }
 
-        /* Ficha y perfiles interactivos */
-        .pwa-card{
-            background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:32px;
-        }
-        .pwa-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;}
-        .status-line{font-size:.92rem;color:var(--text-muted);margin-bottom:20px;}
-        .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px;}
-        .pick-btn{
-            display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;
-            background:var(--surface-2);border:1px solid var(--border);color:var(--text);
-            border-radius:14px;cursor:pointer;font-family:inherit;transition:border-color .2s,background .2s;
-        }
-        .pick-btn:hover,.pick-btn.active{background:var(--accent-dim);border-color:var(--accent);}
-        .ava{
-            flex:none;width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-            background:var(--accent-dim);border:1px solid #24356b;color:var(--accent-2);font:700 1.05rem 'Space Grotesk',sans-serif;
-        }
-        .pick-btn b{display:block;font:600 1.05rem 'Space Grotesk',sans-serif;}
-        .pick-btn small{color:var(--text-muted);font-size:.85rem;}
-        @media (max-width:680px){ .pick-grid{grid-template-columns:1fr;} }
-
-        .lock-bar{
-            display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;
-            padding:14px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;
-        }
-        .lock-bar input{
-            flex:1 1 220px;background:var(--surface);color:var(--text);border:1px solid var(--border);
-            border-radius:8px;padding:10px 12px;font-size:.92rem;font-family:inherit;
-        }
-        .pill-unlocked,.pill-locked{padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:600;}
-        .pill-unlocked{background:#0d2a20;color:var(--amb);border:1px solid #145c42;}
-        .pill-locked{background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border);}
-        .msg{font-size:.85rem;color:var(--fire);}
-        .msg.ok{color:var(--amb);}
-
-        .profile-banner{
-            display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
-            padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border);
-        }
-        .badge-alert{
-            display:inline-block;background:#301316;color:var(--fire);border:1px solid #57202b;
-            padding:5px 10px;border-radius:7px;font-size:.8rem;font-weight:600;
-        }
-        .empty{color:var(--text-muted);font-style:italic;}
-
-        .table-wrap{overflow-x:auto;}
-        table{width:100%;border-collapse:collapse;}
-        th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border);font-size:.9rem;}
-        td.k{color:var(--text-muted);width:36%;}
-        td.v{font-weight:600;overflow-wrap:anywhere;}
-        td.v a{color:var(--accent-2);text-decoration:none;}
-        tr.crit td{background:#1f1015;border-bottom-color:#3a1a22;}
-        tr.crit td.k{color:var(--fire);font-weight:600;box-shadow:inset 3px 0 0 var(--fire);}
-        tr.crit td.v{color:#fecdd3;}
-        .section-row td{color:var(--accent-2);font-weight:700;font-size:.85rem;letter-spacing:.05em;padding-top:20px;background:var(--surface-2);}
-
-        .edit-form{
-            display:none;gap:12px;flex-wrap:wrap;margin-top:20px;padding:18px;
-            background:var(--surface-2);border:1px solid var(--border);border-radius:12px;
-        }
-        .edit-form.unlocked{display:flex;}
-        .field{display:flex;flex-direction:column;gap:5px;flex:1 1 calc(50% - 12px);min-width:0;}
-        .field.full{flex-basis:100%;}
-        .field label{font-size:.8rem;color:var(--text-muted);font-weight:500;}
-        .field label.warn{color:var(--fire);}
-        .field input,.field textarea{
-            width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);
-            border-radius:8px;padding:10px 12px;font-size:.9rem;font-family:inherit;
-        }
-        .field textarea{min-height:64px;resize:vertical;}
-        .edit-form h3{flex-basis:100%;color:var(--accent-2);font-size:1rem;border-bottom:1px solid var(--border);padding-bottom:8px;margin-top:10px;}
-        .form-actions{flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
-
-        .log-box{margin-top:24px;padding-top:20px;border-top:1px solid var(--border);}
-        .log-list{list-style:none;margin-top:10px;}
-        .log-list li{padding:10px 0;border-bottom:1px solid var(--border);font-size:.9rem;}
-
-        /* Demo Box */
         .demo-box{
             background:linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
             border:1px solid var(--border);border-radius:18px;padding:44px;
@@ -213,32 +124,24 @@
         .demo-box p{color:var(--text-muted);font-size:14.5px;max-width:440px;}
         .demo-actions{display:flex;gap:12px;flex-wrap:wrap;}
 
-        /* Stack */
         .stack-row{display:flex;flex-wrap:wrap;gap:12px;}
         .stack-pill{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 18px;font-size:13.5px;color:var(--text-muted);}
         .stack-pill strong{color:var(--text);}
 
-        /* Equipo */
         .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:740px;}
         .team-card{
-            background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;
+            background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;
             display:flex;align-items:center;gap:18px;
         }
-        .team-avatar{width:52px;height:52px;border-radius:50%;background:var(--accent-dim);border:1px solid #24356b;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--accent-2);font-size:17px;flex-shrink:0;}
-        .team-card .role{font-size:13px;color:var(--text-muted);margin-top:3px;}
+        .team-avatar{width:54px;height:54px;border-radius:50%;background:var(--accent-dim);border:1px solid #24356b;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--accent-2);font-size:18px;flex-shrink:0;}
+        .team-card .role{font-size:13px;color:var(--text-muted);margin-top:4px;}
 
-        /* Footer CTA */
         .final-cta{padding:80px 0;text-align:center;}
         .final-cta h2{font-size:30px;margin-bottom:14px;}
         .final-cta p{color:var(--text-muted);margin-bottom:30px;}
 
         footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;}
         footer p{color:#5b6785;font-size:13px;}
-
-        dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:22px;width:min(92vw,440px);margin:auto;}
-        dialog::backdrop{background:rgba(0,0,0,.7);}
-        dialog ul{padding-left:18px;font-size:.92rem;margin-top:10px;color:var(--text-muted);}
-        dialog ul li{margin-bottom:6px;}
     </style>
 </head>
 <body>
@@ -251,13 +154,12 @@
                 <li><a href="#como-funciona">Cómo funciona</a></li>
                 <li><a href="#caracteristicas">Características</a></li>
                 <li><a href="#galeria">Galería</a></li>
-                <li><a href="#ficha-pwa">Ficha PWA</a></li>
+                <li><a href="#demo">Demo</a></li>
                 <li><a href="#equipo">Equipo</a></li>
             </ul>
         </nav>
         <div class="nav-cta">
-            <button type="button" class="btn btn-install js-install">⬇ Instalar PWA</button>
-            <a href="#ficha-pwa" class="btn btn-primary">Abrir Ficha SOS</a>
+            <a href="pulseid_completo.html" class="btn btn-primary">Abrir Registro Médico</a>
         </div>
     </div>
 </header>
@@ -265,11 +167,11 @@
 <section class="hero">
     <div class="wrap hero-grid">
         <div>
-            <div class="eyebrow">Chapa inteligente de emergencia · PWA + NFC + Wi-Fi</div>
+            <div class="eyebrow">Chapa inteligente de emergencia · Wi-Fi + NFC</div>
             <h1>Tu ficha médica y tu ayuda de emergencia, al alcance de un botón.</h1>
-            <p class="lead">PulseID es un dispositivo sin pantalla que solicita ayuda —ambulancia, bomberos, carabineros o contacto familiar— con un botón físico y abre tu ficha médica mediante NFC sin instalar aplicaciones.</p>
+            <p class="lead">PulseID es un dispositivo modular sin pantalla que solicita ayuda especializada —ambulancia, bomberos, carabineros o contacto familiar— mediante un botón físico y despliega tu ficha médica por NFC sin aplicaciones.</p>
             <div class="hero-actions">
-                <a href="#ficha-pwa" class="btn btn-primary">Ir a la Ficha y Perfiles</a>
+                <a href="pulseid_completo.html" class="btn btn-primary">Ir al Registro Médico (PWA)</a>
                 <a href="#como-funciona" class="btn btn-ghost">Ver detalles</a>
             </div>
         </div>
@@ -289,11 +191,11 @@
         <div class="problem-box">
             <div class="col">
                 <h3>Situación actual</h3>
-                <p>Las placas metálicas estáticas no se actualizan y dependen de datos fijos. Las apps móviles exigen desbloquear el teléfono, conexión activa y que la víctima esté consciente[cite: 11].</p>
+                <p>Las placas metálicas estáticas no se actualizan y dependen de datos fijos. Las apps móviles exigen desbloquear el teléfono, conexión a internet activa y que la víctima esté consciente.</p>
             </div>
             <div class="col">
                 <h3>La solución PulseID</h3>
-                <p>Un dispositivo físico discreto con botón de presión diferenciada para pedir auxilio inmediato y lectura NFC integrada que despliega la ficha médica al instante en Android e iOS[cite: 11].</p>
+                <p>Un dispositivo físico discreto con botón de presión diferenciada para pedir auxilio inmediato y lectura NFC pasiva que despliega la ficha médica vital al instante en Android e iOS.</p>
             </div>
         </div>
     </div>
@@ -304,13 +206,13 @@
         <div class="sec-head">
             <div class="eyebrow">Mecánica de uso</div>
             <h2>Simple, rápido e intuitivo</h2>
-            <p>Diseñado para operar bajo situaciones de alto estrés, con ventana de cancelación de 5 segundos antes de despachar la alerta[cite: 11].</p>
+            <p>Diseñado para operar bajo situaciones de alto estrés, con ventana de cancelación de 5 segundos antes de emitir la alerta.</p>
         </div>
         <div class="steps">
             <div class="step amb">
                 <div class="num">1</div>
                 <h3>Emergencia Médica</h3>
-                <p>Presiona el botón lateral una vez con toque ligero.</p>
+                <p>Presiona el botón lateral una vez ligeramente.</p>
                 <span class="zone-tag">1 toque · Ambulancia</span>
             </div>
             <div class="step pol">
@@ -345,22 +247,22 @@
             <div class="feature">
                 <div class="ico">🔋</div>
                 <h4>Sin Pantalla</h4>
-                <p>Carece de pantalla en reposo y cuenta con ventana de cancelación de 5 segundos para evitar avisos accidentales[cite: 11].</p>
+                <p>Carece totalmente de pantalla en reposo, manteniendo una estética sobria y discreta.</p>
             </div>
             <div class="feature">
                 <div class="ico">🔐</div>
                 <h4>Perfiles con Clave</h4>
-                <p>Cada usuario registrado cuenta con su propia ficha y clave exclusiva para modificar sus datos médicos en localStorage[cite: 11].</p>
+                <p>Cada usuario registrado cuenta con su propia ficha médica y una clave exclusiva para editar sus datos.</p>
             </div>
             <div class="feature">
                 <div class="ico">📶</div>
-                <h4>NFC Nativo (iOS/Android)</h4>
-                <p>Al acercar un smartphone compatible, abre la ficha médica sin requerir aplicaciones de terceros[cite: 11].</p>
+                <h4>NFC Nativo</h4>
+                <p>Los paramédicos leen la etiqueta NTAG213/215 con Android o iOS sin instalar aplicaciones.</p>
             </div>
             <div class="feature">
                 <div class="ico">📲</div>
-                <h4>PWA Instalable y Offline</h4>
-                <p>Instálala en tu celular o computador y consulta las fichas médicas guardadas incluso sin conexión a internet[cite: 11].</p>
+                <h4>PWA Offline</h4>
+                <p>Instalable en celular o computador para consultar las fichas guardadas incluso sin conexión.</p>
             </div>
         </div>
     </div>
@@ -375,71 +277,15 @@
         <div class="spec-grid">
             <div class="spec">
                 <h4>Cuerpo / Carcasa</h4>
-                <p>Cápsula compacta y ligera (26 g base en PLA + ESP32 + tag NFC) con acabado sobrio y sin pantalla[cite: 11].</p>
+                <p>Cápsula impresa en filamento PLA de perfil bajo (26 g base junto con ESP32, botón y etiqueta NFC).</p>
             </div>
             <div class="spec">
-                <h4>Botón Lateral (D4)</h4>
-                <p>Pulsador conectado a pin D4 con <code>INPUT_PULLUP</code>, antirrebote de 45 ms y detección de 1, 2, 3 toques o 1 s sostenido[cite: 11].</p>
+                <h4>Botón Lateral</h4>
+                <p>Pulsador conectado al pin D4 (<code>INPUT_PULLUP</code>) con antirrebote de 45 ms y ventana de cancelación de 5 s.</p>
             </div>
             <div class="spec">
-                <h4>Sujeción Multimodular</h4>
-                <p>Intercambiable entre correa de silicona, collar metálico y clip magnético según el uso diario[cite: 11].</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="block" id="ficha-pwa">
-    <div class="wrap">
-        <div class="sec-head">
-            <div class="eyebrow">Aplicación PWA · Perfiles y Ficha Médica</div>
-            <h2>Selecciona un usuario para ver o editar su ficha</h2>
-            <p>Elige entre <strong>Cristian Obando</strong> o <strong>Matías Salgado</strong>. Para guardar cambios en un perfil se exige su clave exclusiva[cite: 11].</p>
-        </div>
-
-        <div class="pwa-card">
-            <div class="pwa-top">
-                <h2>Selector de perfil registrado</h2>
-                <span id="lock-badge" class="pill-locked">Edición bloqueada</span>
-            </div>
-            <div id="status" class="status-line" aria-live="polite">Conectando al flujo de alertas en tiempo real...</div>
-
-            <div id="pick-grid" class="pick-grid" role="group" aria-label="Usuarios registrados"></div>
-
-            <div id="profile-view">
-                <div class="lock-bar">
-                    <input id="pass-input" type="password" inputmode="numeric" placeholder="Clave del usuario activo para modificar" autocomplete="off">
-                    <button id="unlock-btn" type="button" class="btn btn-primary">Desbloquear edición</button>
-                    <button id="lock-btn" type="button" class="btn btn-ghost" hidden>Bloquear</button>
-                    <span id="auth-msg" class="msg" aria-live="polite"></span>
-                </div>
-
-                <div class="profile-banner">
-                    <div style="display:flex;align-items:center;gap:14px;">
-                        <span id="p-ava" class="ava">CO</span>
-                        <div>
-                            <h3 id="p-name">—</h3>
-                            <div id="p-sub" style="font-size:.88rem;color:var(--text-muted);"></div>
-                        </div>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                        <span id="p-alert"></span>
-                        <button id="edit-open-btn" type="button" class="btn btn-ghost">Modificar datos</button>
-                    </div>
-                </div>
-
-                <div class="table-wrap">
-                    <table>
-                        <tbody id="profile-body"></tbody>
-                    </table>
-                </div>
-
-                <form id="edit-panel" class="edit-form" autocomplete="off"></form>
-            </div>
-
-            <div class="log-box">
-                <h3>Historial de Alertas Recibidas</h3>
-                <ul id="alerts-log" class="log-list"></ul>
+                <h4>Sujeción Modular</h4>
+                <p>Adaptable a collar metálico, clip magnético o banda de silicona hipoalergénica.</p>
             </div>
         </div>
     </div>
@@ -449,12 +295,11 @@
     <div class="wrap">
         <div class="demo-box">
             <div>
-                <h3>Instala PulseID como aplicación</h3>
-                <p>Añade PulseID a la pantalla de inicio de tu dispositivo para acceder a las fichas médicas guardadas y revisar alertas en vivo[cite: 11].</p>
+                <h3>Pruébalo ahora mismo</h3>
+                <p>Accede al portal médico (PWA) para elegir entre los dos perfiles registrados, consultar sus fichas completas, editar con clave o revisar el historial de alertas en vivo.</p>
             </div>
             <div class="demo-actions">
-                <button type="button" class="btn btn-install js-install">⬇ Descargar aplicación</button>
-                <a href="#ficha-pwa" class="btn btn-primary">Revisar Ficha Médica</a>
+                <a href="pulseid_completo.html" class="btn btn-primary">Abrir Registro Médico</a>
             </div>
         </div>
     </div>
@@ -467,10 +312,10 @@
             <h2>Stack Tecnológico</h2>
         </div>
         <div class="stack-row">
-            <div class="stack-pill"><strong>Frontend PWA:</strong> HTML5, CSS3, JavaScript, Manifest & Service Worker[cite: 11]</div>
-            <div class="stack-pill"><strong>Almacenamiento:</strong> localStorage aislado por usuario[cite: 11]</div>
-            <div class="stack-pill"><strong>Firmware Prototipo:</strong> C++ / Arduino IDE (ESP32)[cite: 11]</div>
-            <div class="stack-pill"><strong>Alertas y NFC:</strong> Wi-Fi HTTPS/JSON · ntfy.sh · Etiqueta NTAG NFC[cite: 11]</div>
+            <div class="stack-pill"><strong>Frontend PWA:</strong> HTML5, CSS3, JavaScript, Manifest & Service Worker</div>
+            <div class="stack-pill"><strong>Almacenamiento:</strong> localStorage aislado por usuario</div>
+            <div class="stack-pill"><strong>Firmware Prototipo:</strong> C++ / Arduino IDE (ESP32)</div>
+            <div class="stack-pill"><strong>Alertas y NFC:</strong> Wi-Fi HTTPS/JSON · ntfy.sh · NTAG213/215</div>
         </div>
     </div>
 </section>
@@ -505,239 +350,21 @@
 <section class="final-cta">
     <div class="wrap">
         <h2>¿Listo para revisar la plataforma?</h2>
-        <p>Consulta la ficha médica de cada perfil o instala la PWA en tu dispositivo[cite: 11].</p>
-        <a href="#ficha-pwa" class="btn btn-primary" style="padding: 14px 32px; font-size: 16px;">Ir a la Ficha Médica</a>
+        <p>Accede al registro médico interactivo y comprueba el flujo completo de PulseID.</p>
+        <a href="pulseid_completo.html" class="btn btn-primary" style="padding: 14px 32px; font-size: 16px;">Ir al Registro Médico</a>
     </div>
 </section>
 
 <footer>
     <div class="wrap">
-        <p>&copy; 2026 PulseID · Universidad Central de Chile. Todos los derechos reservados[cite: 11].</p>
+        <p>&copy; 2026 PulseID · Universidad Central de Chile. Todos los derechos reservados.</p>
     </div>
 </footer>
 
-<dialog id="dlg-help">
-    <h3>Instalar PulseID</h3>
-    <p style="color:var(--text-muted);font-size:.9rem;margin-top:8px;">Tu navegador no abrió el instalador automático. Instálala manualmente[cite: 11]:</p>
-    <ul>
-        <li><b>iPhone / iPad (Safari):</b> toca Compartir y elige «Añadir a pantalla de inicio»[cite: 11].</li>
-        <li><b>Android (Chrome):</b> abre el menú ⋮ y elige «Instalar aplicación»[cite: 11].</li>
-        <li><b>Computador (Chrome o Edge):</b> usa el ícono de instalar en la barra de direcciones[cite: 11].</li>
-    </ul>
-    <p style="color:var(--text-muted);font-size:.85rem;margin-top:8px;">Requiere abrir el sitio por HTTPS (GitHub Pages)[cite: 11].</p>
-    <button type="button" id="help-x" class="btn btn-primary" style="margin-top:14px;">Entendido</button>
-</dialog>
-
 <script>
-"use strict";
-
-const KEY = "pulseid_pwa_v3", LOG_KEY = "pulseid_alerts_v3";
-const TOPIC = "pulseid-cristian-9842";
-const AUTO_LOCK_MS = 5 * 60 * 1000, MAX_LOG = 30;
-
-const SCHEMA = [
-  ["1. IDENTIFICACIÓN PERSONAL", [
-    ["nombre","Nombre completo"],["run","RUN / RUT"],["nacimiento","Fecha de nacimiento"],
-    ["edad","Edad"],["sexo","Sexo"],["nacionalidad","Nacionalidad"],["direccion","Dirección / Comuna"]
-  ]],
-  ["2. INFORMACIÓN MÉDICA CRÍTICA", [
-    ["sangre","Grupo sanguíneo",1],["verif","Verificación sanguínea"],["alergias","Alergias",1],
-    ["cronicas","Enfermedades crónicas",1],["cardiacos","Antecedentes cardíacos",1],
-    ["neuro","Antecedentes neurológicos",1],["dispositivos","Dispositivos implantados",1],["otras","Otras condiciones"]
-  ]],
-  ["3. MEDICAMENTOS Y TRATAMIENTOS", [
-    ["meds","Medicamentos actuales",1],["dosis","Dosis"],["frecuencia","Frecuencia"],
-    ["via","Vía de administración"],["actMeds","Actualización de medicamentos"],["otrosTrat","Otros tratamientos"]
-  ]],
-  ["4. CONTACTOS DE EMERGENCIA", [
-    ["c1","Contacto principal"],["c2","Contacto secundario"],["c3","Contacto alternativo"],["prevision","Previsión de salud"]
-  ]],
-  ["5. SIGNOS VITALES Y MEDIDAS CORPORALES", [
-    ["pa","Presión arterial"],["fc","Frecuencia cardíaca"],["sat","Saturación de oxígeno"],
-    ["fr","Frecuencia respiratoria"],["temp","Temperatura"],["glucosa","Glucosa"],
-    ["peso","Peso"],["altura","Altura"],["fechaMed","Fecha de medición"]
-  ]],
-  ["6. INFORMACIÓN ESPECIAL PARA EMERGENCIAS", [
-    ["epilepsia","Epilepsia",1],["insulina","Uso de insulina",1],["anticoag","Anticoagulantes",1],
-    ["comunicacion","Dificultades de comunicación"],["instrucciones","Instrucciones médicas"],
-    ["observaciones","Observaciones"],["actualizado","Última actualización del perfil"]
-  ]]
-];
-
-const USERS = [
-  { id:"cristian", name:"Cristian Obando", ini:"CO", pin:"7419", data:{
-    nombre:"Cristian Obando Correa", run:"21.482.319-5", nacimiento:"14/03/2004", edad:"22 años", sexo:"Masculino", nacionalidad:"Chilena", direccion:"Av. Los Pajaritos 1840, Maipú",
-    sangre:"O+", verif:"Confirmado por examen de laboratorio", alergias:"Penicilina (reacción cutánea moderada)", cronicas:"Asma leve intermitente", cardiacos:"Ninguno", neuro:"Ninguno", dispositivos:"Ninguno", otras:"Ninguna",
-    meds:"Salbutamol inhalador (SOS)", dosis:"100 mcg (2 puff en caso de crisis)", frecuencia:"Según necesidad", via:"Inhalatoria", actMeds:"10/11/2026", otrosTrat:"Ninguno",
-    c1:"Adriana Correa (Madre) — +56 9 8412 3301", c2:"Cristian Obando A. (Padre) — +56 9 7723 1940", c3:"Paloma Obando (Hermana) — +56 9 6530 8821", prevision:"Fonasa Tramo B",
-    pa:"118/76 mmHg", fc:"68 lpm", sat:"98 %", fr:"15 rpm", temp:"36,5 °C", glucosa:"88 mg/dL", peso:"74 kg", altura:"178 cm", fechaMed:"01/12/2026",
-    epilepsia:"No", insulina:"No", anticoag:"No", comunicacion:"Ninguna",
-    instrucciones:"Evitar antibióticos derivados de la penicilina. En caso de dificultad respiratoria, facilitar inhalador de rescate.",
-    observaciones:"Porta chapa PulseID en mochila o ropa.", actualizado:"16/12/2026"
-  }},
-  { id:"matias", name:"Matías Salgado", ini:"MS", pin:"9284", data:{
-    nombre:"Matías Salgado Araya", run:"20.915.642-8", nacimiento:"27/08/2003", edad:"23 años", sexo:"Masculino", nacionalidad:"Chilena", direccion:"Av. Libertador Bernardo O'Higgins 3210, Estación Central",
-    sangre:"A-", verif:"Confirmado por carnet de donante", alergias:"Ibuprofeno y mariscos", cronicas:"Diabetes mellitus tipo 1", cardiacos:"Ninguno", neuro:"Ninguno", dispositivos:"Sensor continuo de glucosa (CGM)", otras:"Ninguna",
-    meds:"Insulina rápida (Lispro) y basal (Glargina)", dosis:"Según glicemia / 18 UI basal", frecuencia:"Basal 1 vez al día; rápida con comidas", via:"Subcutánea", actMeds:"02/12/2026", otrosTrat:"Control endocrinológico semestral",
-    c1:"Carolina Araya (Madre) — +56 9 9120 4458", c2:"Rodrigo Salgado (Padre) — +56 9 8341 7762", c3:"Javier Salgado (Hermano) — +56 9 5219 6034", prevision:"Isapre Colmena",
-    pa:"122/78 mmHg", fc:"72 lpm", sat:"99 %", fr:"14 rpm", temp:"36,6 °C", glucosa:"112 mg/dL", peso:"70 kg", altura:"175 cm", fechaMed:"05/12/2026",
-    epilepsia:"No", insulina:"Sí", anticoag:"No", comunicacion:"Ninguna en reposo; posible desorientación en hipoglucemia severa.",
-    instrucciones:"No administrar ibuprofeno. Si está consciente y con glicemia baja, dar líquido azucarado.",
-    observaciones:"Porta colación de emergencia y sensor en brazo izquierdo.", actualizado:"16/12/2026"
-  }}
-];
-
-const $ = s => document.querySelector(s);
-const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const linkify = v => esc(v).replace(/\+56(?: ?\d){9}/g, m => `<a href="tel:${m.replace(/\s/g,"")}">${m}</a>`);
-const today = () => { const d = new Date(); return [String(d.getDate()).padStart(2,"0"), String(d.getMonth()+1).padStart(2,"0"), d.getFullYear()].join("/"); };
-
-let saved = {}, log = [];
-try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-try { log = JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch {}
-const data = {};
-USERS.forEach(u => { data[u.id] = { ...u.data, ...(saved[u.id] || {}) }; });
-
-let cur = USERS[0].id, unlocked = null, lastAct = Date.now();
-const user = () => USERS.find(u => u.id === cur);
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch { return false; } };
-const setMsg = (t, ok) => { $("#auth-msg").textContent = t; $("#auth-msg").className = "msg" + (ok ? " ok" : ""); };
-
-function selectUser(id) {
-  cur = id;
-  unlocked = null;
-  $("#pass-input").value = "";
-  setMsg("");
-  renderAll();
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(console.error));
 }
-
-function renderAll() {
-  const open = unlocked === cur, u = user(), d = data[cur];
-  $("#lock-badge").className = open ? "pill-unlocked" : "pill-locked";
-  $("#lock-badge").textContent = open ? "Edición desbloqueada (" + u.name + ")" : "Edición bloqueada";
-  $("#pass-input").hidden = open;
-  $("#unlock-btn").hidden = open;
-  $("#lock-btn").hidden = !open;
-  $("#edit-open-btn").hidden = open;
-  $("#edit-panel").classList.toggle("unlocked", open);
-
-  $("#pick-grid").innerHTML = USERS.map(x =>
-    `<button type="button" class="pick-btn${x.id === cur ? " active" : ""}" data-id="${x.id}">
-      <span class="ava">${x.ini}</span>
-      <span><b>${x.name}</b><small>${esc(data[x.id].nombre)} · Grupo ${esc(data[x.id].sangre)}</small></span>
-    </button>`).join("");
-  $("#pick-grid").querySelectorAll("button").forEach(b => b.addEventListener("click", () => selectUser(b.dataset.id)));
-
-  $("#p-ava").textContent = u.ini;
-  $("#p-name").textContent = d.nombre;
-  $("#p-sub").textContent = d.run + " · " + d.edad + " · " + d.direccion;
-
-  const a = log.find(x => String(x.u).toLowerCase().startsWith(u.name.split(" ")[0].toLowerCase()));
-  $("#p-alert").innerHTML = a ? `<span class="badge-alert">Última alerta: ${esc(a.t)} · ${esc(a.h)}</span>` : '<span class="empty">Sin alertas registradas</span>';
-
-  $("#profile-body").innerHTML = SCHEMA.map(([t, fs]) =>
-    `<tr class="section-row"><td colspan="2">${t}</td></tr>` + fs.map(([k, l, w]) =>
-      `<tr${w ? ' class="crit"' : ""}><td class="k">${w ? "⚠ " : ""}${l}</td><td class="v">${linkify(d[k])}</td></tr>`).join("")).join("");
-
-  if (open) renderForm();
-  renderLog();
-}
-
-function renderForm() {
-  const d = data[cur];
-  $("#edit-panel").innerHTML = SCHEMA.map(([t, fs]) =>
-    `<h3>${t}</h3>` + fs.filter(f => f[0] !== "actualizado").map(([k, l, w]) => {
-      const long = String(d[k]).length > 44;
-      return `<div class="field${long ? " full" : ""}"><label class="${w ? "warn" : ""}" for="f-${k}">${w ? "⚠ " : ""}${l}</label>` +
-        (long ? `<textarea id="f-${k}" name="${k}">${esc(d[k])}</textarea>` : `<input id="f-${k}" name="${k}" value="${esc(d[k])}">`) + `</div>`;
-    }).join("")).join("") +
-    `<div class="form-actions"><button type="submit" class="btn btn-primary">Guardar cambios</button><button type="button" id="cancel-edit-btn" class="btn btn-ghost">Cancelar</button></div>`;
-  $("#cancel-edit-btn").addEventListener("click", () => { setMsg(""); renderForm(); });
-}
-
-function handleUnlock() {
-  const u = user(), typed = $("#pass-input").value.trim();
-  if (!typed) { setMsg("Ingresa la clave de " + u.name + "."); $("#pass-input").focus(); return; }
-  if (typed === u.pin) {
-    unlocked = u.id; lastAct = Date.now();
-    $("#pass-input").value = "";
-    setMsg("Edición desbloqueada para " + u.name + ".", true);
-    renderAll();
-    return;
-  }
-  const other = USERS.some(x => x.id !== u.id && x.pin === typed);
-  setMsg(other
-    ? "Clave rechazada: pertenece a otro perfil. Solo la clave de " + u.name + " permite editar esta ficha."
-    : "Clave incorrecta para " + u.name + ".");
-  $("#pass-input").select();
-}
-
-function lock(msg) { unlocked = null; setMsg(msg || ""); renderAll(); }
-
-$("#unlock-btn").addEventListener("click", handleUnlock);
-$("#pass-input").addEventListener("keydown", e => { if (e.key === "Enter") handleUnlock(); });
-$("#lock-btn").addEventListener("click", () => lock());
-$("#edit-open-btn").addEventListener("click", () => {
-  setMsg("Ingresa la clave de " + user().name + " arriba para modificar los datos.");
-  $("#pass-input").focus();
-});
-
-$("#edit-panel").addEventListener("input", () => { lastAct = Date.now(); });
-$("#edit-panel").addEventListener("submit", e => {
-  e.preventDefault();
-  if (unlocked !== cur) { setMsg("Debes ingresar la clave de este perfil antes de guardar."); $("#pass-input").focus(); return; }
-  const f = Object.fromEntries(new FormData(e.target));
-  Object.keys(f).forEach(k => f[k] = String(f[k]).trim());
-  if (!f.nombre) { setMsg("El nombre completo es obligatorio."); return; }
-  data[cur] = { ...data[cur], ...f, actualizado: today() };
-  if (persist()) { renderAll(); setMsg("Datos de " + user().name + " guardados.", true); }
-  else setMsg("No se pudo guardar en este navegador.");
-});
-
-setInterval(() => {
-  if (unlocked && Date.now() - lastAct > AUTO_LOCK_MS) lock("Sesión bloqueada automáticamente por inactividad.");
-}, 15000);
-
-function renderLog() {
-  $("#alerts-log").innerHTML = log.length
-    ? log.map(a => `<li><strong>${esc(a.h)}</strong> — <span class="badge-alert">${esc(a.t)}</span> <strong>${esc(a.u)}</strong></li>`).join("")
-    : '<li class="empty">Esperando alertas desde el dispositivo...</li>';
-}
-
-function addAlert(raw) {
-  let o; try { o = JSON.parse(raw); } catch { o = { tipo_alerta: String(raw || "") }; }
-  const t = [o.tipo_alerta || o.evento || "Alerta PulseID", o.gesto].filter(Boolean).join(" · ");
-  log.unshift({ h: new Date().toLocaleTimeString("es-CL"), t, u: o.usuario || "Cristian" });
-  log = log.slice(0, MAX_LOG);
-  try { localStorage.setItem(LOG_KEY, JSON.stringify(log)); } catch {}
-  renderAll();
-}
-
-function connectStream() {
-  const st = t => { $("#status").textContent = t; };
-  const es = new EventSource("https://ntfy.sh/" + TOPIC + "/sse");
-  es.onopen = () => st(`En línea — escuchando alertas en "${TOPIC}".`);
-  es.onmessage = e => { try { const o = JSON.parse(e.data); if (o.event === "message") addAlert(o.message); } catch {} };
-  es.onerror = () => st(navigator.onLine ? "Reconectando al canal de alertas..." : "Sin conexión — las fichas guardadas siguen disponibles sin internet.");
-}
-
-let deferred = null;
-const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-const refreshInstall = () => {
-  document.querySelectorAll(".js-install").forEach(b => { b.hidden = standalone(); });
-};
-addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
-addEventListener("appinstalled", () => { deferred = null; refreshInstall(); });
-document.querySelectorAll(".js-install").forEach(b => b.addEventListener("click", async () => {
-  if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; }
-  else $("#dlg-help").showModal();
-}));
-$("#help-x").addEventListener("click", () => $("#dlg-help").close());
-
-renderAll();
-refreshInstall();
-connectStream();
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(console.error));
 </script>
 </body>
 </html>
